@@ -74,17 +74,17 @@ for (cc in chr.list) {
 
 
 ## LOAD PHENOTYPE DATA --------------------------------------------------------------------------------------
-ERNA22 <- read.csv(file="Chatfield/2022_data/20230302_ChatfieldData2022_ERNA.csv", sep=",", header=TRUE, dec=".")
-ERNA.SdZn <- read.csv(file="AGoebl/Seeds/20231215_ERNA_LatLongSdZn_hexcodes.csv", sep=",", header=TRUE, dec=".")
+ERNA22 <- read.csv(file="Chatfield/2022_data/20230302_ChatfieldData2022_ERNA.csv",sep=",",header=TRUE,dec=".")
+ERNA.SdZn <- read.csv(file="AGoebl/Seeds/20231215_ERNA_LatLongSdZn_hexcodes.csv",sep=",",header=TRUE,dec=".")
 ERNA.biovar <- readRDS("AGoebl/Seeds/20240131_ERNA_BiovarsAvg1980_2021")
-ERNA23 <- read.csv(file="Chatfield/2023_data/20261119_ChatfieldData2023_ERNA.csv", sep=",", header=TRUE, dec=".")
+ERNA23 <- read.csv(file="Chatfield/2023_data/20261119_ChatfieldData2023_ERNA.csv",sep=",",header=TRUE,dec=".",stringsAsFactors=FALSE)
 ERNA.bioVarCG <- readRDS("AGoebl/Seeds/20240207_Chatfield_Biovars2022")
-ERNA.sla <- read.csv(file="Chatfield/2023_data/20241017_ChatfieldSLAdata2023_ERNA.csv", sep=",", header=TRUE, dec=".")
+ERNA.sla <- read.csv(file="Chatfield/2023_data/20241017_ChatfieldSLAdata2023_ERNA.csv",sep=",",header=TRUE,dec=".")
 
 ## ADD 2024, 2025, and 2026 data 
-ERNA24 <- read.csv(file="Chatfield/2024_data/CommonGarden/ERNA/20250321_ChatfieldCGsurveyData2024_ERNA_amgUpdates.csv", sep=",", header=TRUE, dec=".")
-ERNA25 <- read.csv(file="Chatfield/2025_data/20251009_ERNA_plant_1_amgUpdates.csv", sep=",", header=TRUE, dec=".")
-ERNA26 <- read.csv(file="Chatfield/2026_data/20261001_ERNA_plant_1_amgUpdates.csv", sep=",", header=TRUE, dec=".")
+ERNA24 <- read.csv(file="Chatfield/2024_data/CommonGarden/ERNA/20250321_ChatfieldCGsurveyData2024_ERNA_amgUpdates.csv",sep=",",header=TRUE,dec=".")
+ERNA25 <- read.csv(file="Chatfield/2025_data/20251009_ERNA_plant_1_amgUpdates.csv",sep=",",header=TRUE,dec=".")
+ERNA26 <- read.csv(file="Chatfield/2026_data/20261001_ERNA_plant_1_amgUpdates.csv",sep=",",header=TRUE,dec=".")
 ## ----------------------------------------------------------------------------------------------
 
 
@@ -185,24 +185,24 @@ unique(ERNA23$Notes_20231013[ERNA23$Notes_20231013!=""])     #'H','Not harvested
 #ERNA23[grepl("coll", ERNA23$Notes_20230811.1),] 
 #ERNA23[grepl("coll", ERNA23$Notes_20230811),] #Use Notes column 20230811.1 as it contains more than 20230811
 #ERNA23$Survival_20230901[grepl("coll", ERNA23$Notes_20230811.1)] <- NA
-ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20230901, Survival_20230914, Survival_20231013), ~ if_else(Notes_20230811.1=="coll AGB", NA, .x)))
-ERNA23 <- ERNA23 %>% mutate(across(c(Flowering_20230901, Flowering_20230914, Flowering_20231013), ~ if_else(Notes_20230811.1=="coll AGB", NA, .x)))
+ERNA23 <- ERNA23 %>% dplyr::mutate(across(c(Survival_20230901, Survival_20230914, Survival_20231013), ~ dplyr::if_else(Notes_20230811.1=="coll AGB", NA_integer_, .x)))
+ERNA23 <- ERNA23 %>% mutate(across(c(Flowering_20230901, Flowering_20230914, Flowering_20231013), ~ if_else(Notes_20230811.1=="coll AGB", NA_integer_, .x)))
 
 #ERNA23[grepl("harvest", ERNA23$Notes_20230901),]          
 #ERNA23[grepl("h\\.", ERNA23$Notes_20230901),]          
 #ERNA23[grepl("H", ERNA23$Notes_20230901),]      
 ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20230914, Survival_20231013, Flowering_20230914, Flowering_20231013), 
-                                   ~ if_else(str_starts(ERNA23$Notes_20230901,"harvest"), NA, .x)))
+                                   ~ if_else(str_starts(ERNA23$Notes_20230901,"harvest"), NA_integer_, .x)))
 ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20230914, Survival_20231013, Flowering_20230914, Flowering_20231013), 
-                                   ~ if_else(str_detect(ERNA23$Notes_20230901,"h\\."), NA, .x)))
+                                   ~ if_else(str_detect(ERNA23$Notes_20230901,"h\\."), NA_integer_, .x)))
 ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20230914, Survival_20231013, Flowering_20230914, Flowering_20231013), 
-                                   ~ if_else(str_detect(ERNA23$Notes_20230901,"H"), NA, .x)))
+                                   ~ if_else(str_detect(ERNA23$Notes_20230901,"H"), NA_integer_, .x)))
 
 #ERNA23[grepl("H", ERNA23$Notes_20230914),]  
-ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20231013, Flowering_20231013), ~ if_else(Notes_20230914=="H", NA, .x)))
+ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20231013, Flowering_20231013), ~ if_else(Notes_20230914=="H", NA_integer_, .x)))
 
 #ERNA23[grepl("H", ERNA23$Notes_20231013),] 
-ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20231013, Flowering_20231013), ~ if_else(Notes_20231013=="H", NA, .x)))
+ERNA23 <- ERNA23 %>% mutate(across(c(Survival_20231013, Flowering_20231013), ~ if_else(Notes_20231013=="H", NA_integer_, .x)))
 
 
 ## Add a column with Harvested Yes/No (any date in 2023) to use in filtering of data from later years **
@@ -211,19 +211,19 @@ testKeep <- ERNA23[ERNA23$Harvested_2023=="N",]
 
 
 ## Check that surv is only 1, 0 and maybe NA
-#ERNA23[(ERNA23$Survival_20230607 < 0 | ERNA23$Survival_20230607 > 1) & !is.na(ERNA23$Survival_20230607),]
-#ERNA23[(ERNA23$Survival_20230620 < 0 | ERNA23$Survival_20230620 > 1) & !is.na(ERNA23$Survival_20230620),]
-#ERNA23[(ERNA23$Survival_20230627 < 0 | ERNA23$Survival_20230627 > 1) & !is.na(ERNA23$Survival_20230627),]
-#ERNA23[(ERNA23$Survival_20230705 < 0 | ERNA23$Survival_20230705 > 1) & !is.na(ERNA23$Survival_20230705),]
-#ERNA23[(ERNA23$Survival_20230728 < 0 | ERNA23$Survival_20230728 > 1) & !is.na(ERNA23$Survival_20230728),]
-#ERNA23[(ERNA23$Survival_20230811 < 0 | ERNA23$Survival_20230811 > 1) & !is.na(ERNA23$Survival_20230811),]
-#ERNA23[(ERNA23$Survival_20230901 < 0 | ERNA23$Survival_20230901 > 1) & !is.na(ERNA23$Survival_20230901),]
-#ERNA23[(ERNA23$Survival_20230914 < 0 | ERNA23$Survival_20230914 > 1) & !is.na(ERNA23$Survival_20230914),]
-#ERNA23[(ERNA23$Survival_20231013 < 0 | ERNA23$Survival_20231013 > 1) & !is.na(ERNA23$Survival_20231013),]
+ERNA23[(ERNA23$Survival_20230607 < 0 | ERNA23$Survival_20230607 > 1) & !is.na(ERNA23$Survival_20230607),]
+ERNA23[(ERNA23$Survival_20230620 < 0 | ERNA23$Survival_20230620 > 1) & !is.na(ERNA23$Survival_20230620),]
+ERNA23[(ERNA23$Survival_20230627 < 0 | ERNA23$Survival_20230627 > 1) & !is.na(ERNA23$Survival_20230627),]
+ERNA23[(ERNA23$Survival_20230705 < 0 | ERNA23$Survival_20230705 > 1) & !is.na(ERNA23$Survival_20230705),]
+ERNA23[(ERNA23$Survival_20230728 < 0 | ERNA23$Survival_20230728 > 1) & !is.na(ERNA23$Survival_20230728),]
+ERNA23[(ERNA23$Survival_20230811 < 0 | ERNA23$Survival_20230811 > 1) & !is.na(ERNA23$Survival_20230811),]
+ERNA23[(ERNA23$Survival_20230901 < 0 | ERNA23$Survival_20230901 > 1) & !is.na(ERNA23$Survival_20230901),]
+ERNA23[(ERNA23$Survival_20230914 < 0 | ERNA23$Survival_20230914 > 1) & !is.na(ERNA23$Survival_20230914),]
+ERNA23[(ERNA23$Survival_20231013 < 0 | ERNA23$Survival_20231013 > 1) & !is.na(ERNA23$Survival_20231013),]
 
 #Check that surv is only integers
-#ERNA23[ERNA23$Survival_20230607 - floor(ERNA23$Survival_20230607) != 0,]
-#ERNA23[ERNA23$Survival_20230620 - floor(ERNA23$Survival_20230620) != 0,]
+ERNA23[ERNA23$Survival_20230607 - floor(ERNA23$Survival_20230607) != 0,]
+ERNA23[ERNA23$Survival_20230620 - floor(ERNA23$Survival_20230620) != 0,]
 
 ## Check that biomass is only numeric
 is.numeric(ERNA23$AboveGroundBiomass_g)
@@ -272,7 +272,7 @@ ERNA24 <- ERNA24 %>% mutate(Date = case_when(Date == as.Date("2024-06-27") ~ as.
 
 ## Change from long to wide format to make comparable to other years (modified from ChatGPT)
 ERNA24wide <- select(ERNA24, -c("GlobalID","plantID","plantID_db","ParentGlobalID","CreationDate","Creator","EditDate","Editor")) %>% 
-                pivot_wider(id_cols=c(ID,Plant.Position.In.Row), names_from=Date, values_from=c(survival,phenology,notes,lengthInCm),
+                tidyr::pivot_wider(id_cols=c(ID,Plant.Position.In.Row), names_from=Date, values_from=c(survival,phenology,notes,lengthInCm),
                             names_glue="{.value}_{format(as.Date(Date), '%Y%m%d')}")
 
 dim(ERNA24wide)
