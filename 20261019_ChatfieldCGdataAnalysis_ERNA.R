@@ -74,10 +74,10 @@ for (cc in chr.list) {
 
 
 ## LOAD PHENOTYPE DATA --------------------------------------------------------------------------------------
-ERNA22 <- read.csv(file="Chatfield/2022_data/20230302_ChatfieldData2022_ERNA.csv",sep=",",header=TRUE,dec=".")
+ERNA22 <- read.csv(file="Chatfield/2022_data/20261201_ChatfieldData2022_ERNA.csv",sep=",",header=TRUE,dec=".")
 ERNA.SdZn <- read.csv(file="AGoebl/Seeds/20231215_ERNA_LatLongSdZn_hexcodes.csv",sep=",",header=TRUE,dec=".")
 ERNA.biovar <- readRDS("AGoebl/Seeds/20240131_ERNA_BiovarsAvg1980_2021")
-ERNA23 <- read.csv(file="Chatfield/2023_data/20261119_ChatfieldData2023_ERNA.csv",sep=",",header=TRUE,dec=".",stringsAsFactors=FALSE)
+ERNA23 <- read.csv(file="Chatfield/2023_data/20261119_ChatfieldData2023_ERNA.csv",sep=",",header=TRUE,dec=".")#,stringsAsFactors=FALSE)
 ERNA.bioVarCG <- readRDS("AGoebl/Seeds/20240207_Chatfield_Biovars2022")
 ERNA.sla <- read.csv(file="Chatfield/2023_data/20241017_ChatfieldSLAdata2023_ERNA.csv",sep=",",header=TRUE,dec=".")
 
@@ -184,7 +184,6 @@ unique(ERNA23$Notes_20231013[ERNA23$Notes_20231013!=""])     #'H','Not harvested
 
 #ERNA23[grepl("coll", ERNA23$Notes_20230811.1),] 
 #ERNA23[grepl("coll", ERNA23$Notes_20230811),] #Use Notes column 20230811.1 as it contains more than 20230811
-#ERNA23$Survival_20230901[grepl("coll", ERNA23$Notes_20230811.1)] <- NA
 ERNA23 <- ERNA23 %>% dplyr::mutate(across(c(Survival_20230901, Survival_20230914, Survival_20231013), ~ dplyr::if_else(Notes_20230811.1=="coll AGB", NA_integer_, .x)))
 ERNA23 <- ERNA23 %>% mutate(across(c(Flowering_20230901, Flowering_20230914, Flowering_20231013), ~ if_else(Notes_20230811.1=="coll AGB", NA_integer_, .x)))
 
@@ -248,8 +247,6 @@ ERNA23$Flowering_20230901[ERNA23$Survival_20230901==1 & is.na(ERNA23$Flowering_2
 ERNA23$Flowering_20230914[ERNA23$Survival_20230914==1 & is.na(ERNA23$Flowering_20230914)] <- 0
 ERNA23$Flowering_20231013[ERNA23$Survival_20231013==1 & is.na(ERNA23$Flowering_20231013)] <- 0
 
-## ** Think about for repro, if didn't flower, should repro bm be zero or NA? ** 
-
 ## Rename columns with 'Flowering' to 'Phenology' to match other years
 names(ERNA23) <- sub("Flowering_", "Phenology_", names(ERNA23))
 ## ---------------------------------------------------------------
@@ -286,21 +283,21 @@ names(ERNA24wide) <- sub("^lengthInCm_", "Length_", names(ERNA24wide))
 names(ERNA24wide) <- sub("^notes_", "Notes_", names(ERNA24wide))
 
 ## Check that surv is only 1, 0 and maybe NA 
-#ERNA24wide[(ERNA24wide$Survival_20240626 < 0 | ERNA24wide$Survival_20240626 > 1) & !is.na(ERNA24wide$Survival_20240626),]
-#ERNA24wide[(ERNA24wide$Survival_20240701 < 0 | ERNA24wide$Survival_20240701 > 1) & !is.na(ERNA24wide$Survival_20240701),]
-#ERNA24wide[(ERNA24wide$Survival_20240711 < 0 | ERNA24wide$Survival_20240711 > 1) & !is.na(ERNA24wide$Survival_20240711),]
-#ERNA24wide[(ERNA24wide$Survival_20240718 < 0 | ERNA24wide$Survival_20240718 > 1) & !is.na(ERNA24wide$Survival_20240718),]
-#ERNA24wide[(ERNA24wide$Survival_20240725 < 0 | ERNA24wide$Survival_20240725 > 1) & !is.na(ERNA24wide$Survival_20240725),]
-#ERNA24wide[(ERNA24wide$Survival_20240730 < 0 | ERNA24wide$Survival_20240730 > 1) & !is.na(ERNA24wide$Survival_20240730),]
-#ERNA24wide[(ERNA24wide$Survival_20240808 < 0 | ERNA24wide$Survival_20240808 > 1) & !is.na(ERNA24wide$Survival_20240808),]
-#ERNA24wide[(ERNA24wide$Survival_20240813 < 0 | ERNA24wide$Survival_20240813 > 1) & !is.na(ERNA24wide$Survival_20240813),]
-#ERNA24wide[(ERNA24wide$Survival_20240820 < 0 | ERNA24wide$Survival_20240820 > 1) & !is.na(ERNA24wide$Survival_20240820),]
-#ERNA24wide[(ERNA24wide$Survival_20240827 < 0 | ERNA24wide$Survival_20240827 > 1) & !is.na(ERNA24wide$Survival_20240827),]
-#ERNA24wide[(ERNA24wide$Survival_20240903 < 0 | ERNA24wide$Survival_20240903 > 1) & !is.na(ERNA24wide$Survival_20240903),]
-#ERNA24wide[(ERNA24wide$Survival_20240910 < 0 | ERNA24wide$Survival_20240910 > 1) & !is.na(ERNA24wide$Survival_20240910),]
-#ERNA24wide[(ERNA24wide$Survival_20240925 < 0 | ERNA24wide$Survival_20240925 > 1) & !is.na(ERNA24wide$Survival_20240925),]
-#ERNA24wide[(ERNA24wide$Survival_20241004 < 0 | ERNA24wide$Survival_20241004 > 1) & !is.na(ERNA24wide$Survival_20241004),]
-#ERNA24wide[(ERNA24wide$Survival_20241010 < 0 | ERNA24wide$Survival_20241010 > 1) & !is.na(ERNA24wide$Survival_20241010),]
+ERNA24wide[(ERNA24wide$Survival_20240626 < 0 | ERNA24wide$Survival_20240626 > 1) & !is.na(ERNA24wide$Survival_20240626),]
+ERNA24wide[(ERNA24wide$Survival_20240701 < 0 | ERNA24wide$Survival_20240701 > 1) & !is.na(ERNA24wide$Survival_20240701),]
+ERNA24wide[(ERNA24wide$Survival_20240711 < 0 | ERNA24wide$Survival_20240711 > 1) & !is.na(ERNA24wide$Survival_20240711),]
+ERNA24wide[(ERNA24wide$Survival_20240718 < 0 | ERNA24wide$Survival_20240718 > 1) & !is.na(ERNA24wide$Survival_20240718),]
+ERNA24wide[(ERNA24wide$Survival_20240725 < 0 | ERNA24wide$Survival_20240725 > 1) & !is.na(ERNA24wide$Survival_20240725),]
+ERNA24wide[(ERNA24wide$Survival_20240730 < 0 | ERNA24wide$Survival_20240730 > 1) & !is.na(ERNA24wide$Survival_20240730),]
+ERNA24wide[(ERNA24wide$Survival_20240808 < 0 | ERNA24wide$Survival_20240808 > 1) & !is.na(ERNA24wide$Survival_20240808),]
+ERNA24wide[(ERNA24wide$Survival_20240813 < 0 | ERNA24wide$Survival_20240813 > 1) & !is.na(ERNA24wide$Survival_20240813),]
+ERNA24wide[(ERNA24wide$Survival_20240820 < 0 | ERNA24wide$Survival_20240820 > 1) & !is.na(ERNA24wide$Survival_20240820),]
+ERNA24wide[(ERNA24wide$Survival_20240827 < 0 | ERNA24wide$Survival_20240827 > 1) & !is.na(ERNA24wide$Survival_20240827),]
+ERNA24wide[(ERNA24wide$Survival_20240903 < 0 | ERNA24wide$Survival_20240903 > 1) & !is.na(ERNA24wide$Survival_20240903),]
+ERNA24wide[(ERNA24wide$Survival_20240910 < 0 | ERNA24wide$Survival_20240910 > 1) & !is.na(ERNA24wide$Survival_20240910),]
+ERNA24wide[(ERNA24wide$Survival_20240925 < 0 | ERNA24wide$Survival_20240925 > 1) & !is.na(ERNA24wide$Survival_20240925),]
+ERNA24wide[(ERNA24wide$Survival_20241004 < 0 | ERNA24wide$Survival_20241004 > 1) & !is.na(ERNA24wide$Survival_20241004),]
+ERNA24wide[(ERNA24wide$Survival_20241010 < 0 | ERNA24wide$Survival_20241010 > 1) & !is.na(ERNA24wide$Survival_20241010),]
 
 ## Check that phenology is only 1, 0 and maybe NA 
 #ERNA24wide[(ERNA24wide$Phenology_20240626 < 0 | ERNA24wide$Phenology_20240626 > 1) & !is.na(ERNA24wide$Phenology_20240626),]
@@ -435,23 +432,36 @@ colnames(ERNAcomb)
 
 
 
-## **********************************************************************************************
 
 ## ----------------------------------------------------------------------
 ## Don't use individuals that have "Y" or "N" in 2022 Replaced_YorN column b/c of confusion around timing and what it means for subsequent data 
 ERNAcomb.b <- ERNAcomb[ERNAcomb$Replaced_YorN=="",] 
 
-## ** Confirm who was harvested 2023-2026 (after combining)
-#Look at notes in 24-26 for plts marked at Harvested_23 **
-read.notes <- ERNAcomb[ERNAcomb$Harvested_2023=="Y",] %>% select(c(starts_with("Notes_2024"))) #**also look at 25 and 26 notes
-## ** add NAs in 24-26 for survival, phenology, size for harvested plants **
+
+## **********************************************************************************************
+
+## Confirm what plts were harvested in 2023 
+## Look at notes in 24-26 for plts marked as Harvested_23 
+read.notes24 <- ERNAcomb[ERNAcomb$Harvested_2023=="Y",] %>% select(c(starts_with("Notes_2024"))) 
+read.notes25 <- ERNAcomb[ERNAcomb$Harvested_2023=="Y",] %>% select(c(starts_with("Notes_2025"))) 
+read.notes26 <- ERNAcomb[ERNAcomb$Harvested_2023=="Y",] %>% select(c(starts_with("Notes_2026"))) 
+
+## Add NAs in data from 24-26 for survival, phenology, and size for harvested plants 
+ERNAcomb.c <- ERNAcomb.b %>% dplyr::mutate(across(c(Survival_20240626,Survival_20240701,Survival_20240711,Survival_20240718,Survival_20240725,Survival_20240730,
+                                             Survival_20240808,Survival_20240813,Survival_20240820,Survival_20240827,Survival_20240903,Survival_20240910,
+                                             Survival_20240925,Survival_20241004,Survival_20241010,Phenology_20240626,Phenology_20240701,Phenology_20240711,
+                                             Phenology_20240718,Phenology_20240725,Phenology_20240730,Phenology_20240808,Phenology_20240813,Phenology_20240820,
+                                             Phenology_20240827,Phenology_20240903,Phenology_20240910,Phenology_20240925,Phenology_20241004,Phenology_20241010,
+                                             Length_20241010,Survival_20251009,Phenology_20251009,Survival_20260924,Phenology_20260924,
+                                             Length_20260924), ~ if_else(Harvested_2023=="Y", NA, .x)))
+
 
 ## Check that once zero in surv, stays zero within each yr and the next years  (if becomes 1 later, could be data entry error; check these inconsistencies)
 ## Modified from ChatGPT
-ERNA.survCols <- grep("^Survival_", names(ERNAcomb.b), value=TRUE) #get column names for survival cols
-survLong <- ERNAcomb.b %>% select(c("ID", all_of(ERNA.survCols))) %>% 
+ERNA.survCols <- grep("^Survival_", names(ERNAcomb.c), value=TRUE) #get column names for survival cols
+survLong <- ERNAcomb.c %>% select(c("ID", all_of(ERNA.survCols))) %>% 
                          pivot_longer(cols=all_of(ERNA.survCols), names_to="Date", names_pattern="^Survival_(.*)$", values_to="Survival") %>%
-                         mutate(surveyDate=as.Date(NA), surveyDate=replace(surveyDate, nchar(Date)==8, as.Date(dateDigits[nchar(Date)==8], 
+                         mutate(surveyDate=as.Date(NA), surveyDate=replace(surveyDate, nchar(Date)==8, as.Date(Date[nchar(Date)==8], 
                          format="%Y%m%d")))
 
 ## Identify survival inconsistencies in the data (eg. 0 to 1 survival transitions)
@@ -467,10 +477,13 @@ table(survInconsist$prevYr)
 survInconsist.22 <- survInconsist[survInconsist$currYr==2022 & survInconsist$checkType=="Within Yr",]
 survInconsist.23 <- survInconsist[survInconsist$currYr==2023 & survInconsist$checkType=="Within Yr",]
 survInconsist.24 <- survInconsist[survInconsist$currYr==2024 & survInconsist$checkType=="Within Yr",]
+survInconsist.25 <- survInconsist[survInconsist$currYr==2025 & survInconsist$checkType=="Within Yr",]
+survInconsist.26 <- survInconsist[survInconsist$currYr==2026 & survInconsist$checkType=="Within Yr",]
+
 
 
 ## ** Check for consistency in flowering across the year (do this for 22-26)
-## ** Check that phenology only increases or stays the same; once flowering=1, it shouldn't go back to 0 
+## ** i.e. Check that phenology only increases or stays the same; once flowering=1, it shouldn't go back to 0 
 
 
 ## Look into which plts were removed for SER transplants (6 plts dug up)
@@ -486,19 +499,6 @@ ERNA23$ID[ERNA23$Harvested_2023=="Y" & ERNA23$Block==10]
 ## Make new column to indicate if potentially removed for SER conference display. Change future data to NA? ** ***
 #ERNA23 <- ERNA23 %>% mutate(Harvested_2023=if_else(!is.na(AboveGroundBiomass_g), "Y", "N"))
 
-## Checks 
-## *** Need to work on this **** Look at ARFR and Katie's methods for PEVI ** 
-## CONSOLIDATE SURVIVAL DATA
-#ERNA.Surv <- ERNA22.cl %>% dplyr::select(c(starts_with("Survival_")))
-#for (rr in 1:nrow(ERNA.Surv)) {
-#  for (cc in 1:(ncol(ERNA.Surv)-1)) {
-#    if(ERNA.Surv[rr,cc]==0 & ERNA.Surv[rr,cc+1]==1) {
-#     ERNA.Surv$Check[rr] <- "Y"
-#    }
-#  }
-#}
-#ERNA.Surv %>% filter_all(any_vars(.==0))
-#ERNA22.cl %>% filter_all(starts_with("Survival_")==0)
 ## ----------------------------------------------------------------------------------------------
 
 ## **********************************************************************************************
@@ -630,6 +630,8 @@ str(ERNA23$AboveGroundBiomass_g)
 
 
 ## LOOK AT REPRO BM DATA FOR 2023
+## ** Think about for repro, if didn't flower, should repro bm be zero or NA? ** 
+
 ERNA23$ReproBiomass_g
 ERNA23$ReproBiomass_g[!is.na(ERNA23$ReproBiomass_g)] #Number of plts with bm data
 length(ERNA23$ReproBiomass_g[!is.na(ERNA23$ReproBiomass_g)])
@@ -664,7 +666,7 @@ ERNA23$AliveYesNo[ERNA23$Survival_20231013==1] <- 1
 
 ## ** ESTIMATE SURVIVAL FOR 2023-2026 **
 ## ** Models with all years together and year as a fixed effect? **
-## ** Try CoxHaz model for time to death estimates? ** (look at phenology estimates of days to first flower, do similar things for surv: days to death)
+## ** Try CoxHaz model for time to death estimates? ** (look at phenology estimates of days to first flower, do similar things for surv: days to death?)
 ## ---------------------------------------------------------------
 
 
