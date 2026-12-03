@@ -235,7 +235,18 @@ dats2406$ARFR.Percent.Cover[is.na(dats2406$ARFR.Percent.Cover)] <- 0
 dats2409 <- dats24[dats24$Date =="9/18/2024 18:00",]
 dats2409$ARFR.Reproductive.Percent.Cover <- ifelse(dats2409$ARFR.Count == 0, NA, dats2409$ARFR.Reproductive.Percent.Cover)
 
+dats24Short <- dats24 %>%
+  group_by(Plot.Number, Site, SeedMix, Contents) %>%
+  summarise(ARFR.Percent.Cover=first(na.omit(ARFR.Percent.Cover)),
+            ARFR.Reproductive.Percent.Cover = first(na.omit(ARFR.Reproductive.Percent.Cover)),
+            ARFR.Reproductive.Percent.Cover = ifelse(ARFR.Percent.Cover == 0, NA, ARFR.Reproductive.Percent.Cover),
+            .groups = "drop") %>%
+  mutate(year = as.numeric(2024))
 
+dats_with24Short <- dats %>%
+  filter(year %in% c(2023, 2025, 2026)) %>%
+  bind_rows(select(dats24Short))
+  
 ## 2025 ------------------------------------------------
 ## Flowering (1=yes, 0=no) column added as a redundancy to repro cover 
 dats25 <- dats[grepl("2025", dats$Date),]
@@ -416,9 +427,44 @@ dats %>%
   facet_wrap(~Site)+
   labs(x = "Year", y = "Yearly Average Plot Cover Percentage by Seed Mix & Plot")
 
-## Proportion repro (repro cover divided by total cover) use 2409
+## Proportion repro (repro cover divided by total cover)
+# 2025 and 2026 (2024 is a little messy so first did without)
+dats %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  filter(year %in% c(2025,2026)) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
+         SiteYear = paste(Site, year, sep = " ")) %>%
+  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ SiteYear) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
 
+# 2024 Reproductive Cover is tough because the total cover was taken in 06 and the repro cover in 09 so need to match this and do separately
+dats24Short %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover) %>%
+  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ Site) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
 
+# Attempt at 2024-2026 Repro Cover
+dats %>%
+  filter(year %in% c(2025, 2026)) %>%
+  bind_rows(dats24Short) %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
+         SiteYear = paste(Site, year, sep = " ")) %>%
+  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ SiteYear) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
 
 ## Relative size (total cover/ number of plants)
 
