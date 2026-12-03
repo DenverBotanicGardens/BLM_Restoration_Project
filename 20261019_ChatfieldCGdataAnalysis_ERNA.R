@@ -81,9 +81,11 @@ ERNA23 <- read.csv(file="Chatfield/2023_data/20261119_ChatfieldData2023_ERNA.csv
 ERNA.bioVarCG <- readRDS("AGoebl/Seeds/20240207_Chatfield_Biovars2022")
 ERNA.sla <- read.csv(file="Chatfield/2023_data/20241017_ChatfieldSLAdata2023_ERNA.csv",sep=",",header=TRUE,dec=".")
 
+## ** Add 2024 AGB and Repro BM data! ** 
+
 ## ADD 2024, 2025, and 2026 data 
-ERNA24 <- read.csv(file="Chatfield/2024_data/CommonGarden/ERNA/20250321_ChatfieldCGsurveyData2024_ERNA_amgUpdates.csv",sep=",",header=TRUE,dec=".")
-ERNA25 <- read.csv(file="Chatfield/2025_data/20251009_ERNA_plant_1_amgUpdates.csv",sep=",",header=TRUE,dec=".")
+ERNA24 <- read.csv(file="Chatfield/2024_data/CommonGarden/ERNA/20261202_ChatfieldCGsurveyData2024_ERNA_amgUpdates.csv",sep=",",header=TRUE,dec=".")
+ERNA25 <- read.csv(file="Chatfield/2025_data/20261203_ChatfieldData2025_ERNA_amgUpdates.csv",sep=",",header=TRUE,dec=".")
 ERNA26 <- read.csv(file="Chatfield/2026_data/20261001_ERNA_plant_1_amgUpdates.csv",sep=",",header=TRUE,dec=".")
 ## ----------------------------------------------------------------------------------------------
 
@@ -479,6 +481,8 @@ survInconsist.23 <- survInconsist[survInconsist$currYr==2023 & survInconsist$che
 survInconsist.24 <- survInconsist[survInconsist$currYr==2024 & survInconsist$checkType=="Within Yr",]
 survInconsist.25 <- survInconsist[survInconsist$currYr==2025 & survInconsist$checkType=="Within Yr",]
 survInconsist.26 <- survInconsist[survInconsist$currYr==2026 & survInconsist$checkType=="Within Yr",]
+survInconsist.24to25 <- survInconsist[survInconsist$currYr==2025 & survInconsist$checkType=="Across Yrs",]
+survInconsist.24to25 <- survInconsist[survInconsist$currYr==2025 & survInconsist$checkType=="Across Yrs",]
 
 
 
