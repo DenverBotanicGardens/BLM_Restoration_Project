@@ -346,6 +346,17 @@ dats2406 %>%
   labs(x = "Seed Mix", y = "2024 - 2025 Proportion of Seeds Survived")
 # There is a major outlier here in PC with proportion surviving being greater than 10. This means there were a lot more ARFR in this plot in 2025 than there were in 2024 even though no seeds were added. Necessary to compare these results with the reproductive cover to see if there was just a lot of reproduction in that plot or there was an error in counting.
 
+# Total seeds survived from 2024-2025
+dats2406 %>%
+  mutate(SurvTot_24_25 = dats25$ARFR.Count - dats2406$ARFR.Count) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=SurvTot_24_25, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2024 - 2025 Total Seeds Survived")
+
 dats25 %>%
   mutate(SurvProp_25_26 = dats26$ARFR.Count/dats25$ARFR.Count) %>%
   group_by(Site, Plot.Number) %>%
@@ -357,8 +368,58 @@ dats25 %>%
   labs(x = "Seed Mix", y = "2025 - 2026 Proportion of Seeds Survived")
 # These results make sense with respect to all of the previous figs. EP survival is the lowest with about 0 seeds across all seed mixes, corresponding with the initial seed survival prop from 2023-2026. PC has survival from 0-2 which also is reasonable. The mix that had the outlier in the last plot is now looking on par with the rest of the survival scores.
 
+dats %>%
+  mutate(avgCount = mean(ARFR.Count, na.rm=TRUE), .by = c(SeedMix, year, Site)) %>%
+  ggplot(aes(x = year, y = avgCount, colour = SeedMix)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~Site)+
+  labs(x = "Year", y = "Yearly Average Seedling Survival by Seed Mix & Plot")
+# These are super interesting results! Seems that close mixes generally do the best overall at both plots. There was more growth in PC in 2025 than in EP.
+
 ## Growth: changes in total cover overtime, 24-25, 25-26
-## Proportion repro (repro cover divided by total cover) 
+dats23 %>%
+  mutate(TotCov_23_2406 = dats2406$ARFR.Percent.Cover - dats23$ARFR.Percent.Cover) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=TotCov_23_2406, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2023 - 2024 Change in Total Percent Cover")
+
+dats2406 %>%
+  mutate(TotCov_24_25 = dats25$ARFR.Percent.Cover - dats2406$ARFR.Percent.Cover) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=TotCov_24_25, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2024 - 2025 Change in Total Percent Cover")
+
+dats25 %>%
+  mutate(TotCov_25_26 = dats26$ARFR.Percent.Cover - dats25$ARFR.Percent.Cover) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=TotCov_25_26, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2025 - 2026 Change in Total Percent Cover")
+
+dats %>%
+  mutate(avgCover = mean(ARFR.Percent.Cover, na.rm=TRUE), .by = c(SeedMix, year, Site)) %>%
+  ggplot(aes(x = year, y = avgCover, colour = SeedMix)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~Site)+
+  labs(x = "Year", y = "Yearly Average Plot Cover Percentage by Seed Mix & Plot")
+
+## Proportion repro (repro cover divided by total cover) use 2409
+
+
+
 ## Relative size (total cover/ number of plants)
 
 
