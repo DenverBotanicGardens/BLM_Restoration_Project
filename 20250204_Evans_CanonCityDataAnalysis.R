@@ -43,7 +43,7 @@ setwd("C:/Users/mikaely.evans/Desktop/EvansDBG/BLM_Restoration_Project")
 #dats <- read.csv(file="20231102_CanonCityData_ARFR.csv", sep=",", header=TRUE, dec=".")
 #dats <- read.csv(file="20250203_CanonCityData_ARFRforAnalysis.csv", sep=",", header=TRUE, dec=".")
 # dats <- read.csv(file="Data_CanyonCity/20261104_CanonCityData23to26_ARFRforAnalysis.csv", sep=",", header=TRUE, dec=".")
-dats <- read.csv("../20261104_CanonCityData23to26_ARFRforAnalysis(in).csv", sep=",", header=TRUE, dec=".")
+dats <- read.csv("../20261104_CanonCityData23to26_ARFRforAnalysis.csv", sep=",", header=TRUE, dec=".")
 ## ------------------------------------------------------------------------------------------------
 
 
@@ -96,7 +96,6 @@ dats %>%
 #If seedling count>0, then percent cover (total) should be >0
 dats %>%
   filter(ARFR.Count > 0 & ARFR.Percent.Cover <= 0)
-# What should we do about this?
 #If seedling count=0, then percent cover (total) should=0
 dats %>% 
   filter(ARFR.Count == 0 & (ARFR.Percent.Cover != 0 | is.na(ARFR.Percent.Cover))) %>%
@@ -255,18 +254,13 @@ dats26$ARFR.Reproductive.Percent.Cover <- ifelse(dats26$ARFR.Count == 0, NA, dat
 dats$ARFR.Reproductive.Percent.Cover <- ifelse(dats$ARFR.Count == 0, NA, dats$ARFR.Reproductive.Percent.Cover)
 
 
-## Analysis ideas:
-## Survival from each annual transition, 23-24, 24-25, 25-26
-## Growth: changes in total cover overtime, 24-25, 25-26
-## Proportion repro (repro cover divided by total cover) 
-## Relative size (total cover/ number of plants)
-
 ## Mikaely Evans Analysis
 
 # Survival from each annual transition: 24-25, 25-26
 dats <- dats %>%
   mutate(Date_parsed = mdy_hm(Date), year = year(Date_parsed))
 
+# Preliminary looks
 dats %>%
   filter(year != "2023") %>%
   group_by(year) %>%
@@ -303,8 +297,69 @@ dats %>%
   theme(legend.position = "none")
 
 
+## Analysis ideas:
 
+## Total Survival from 23-26
+dats23 %>%
+  mutate(Surv_23_26 = dats23$ARFR.Count - dats26$ARFR.Count) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=Surv_23_26, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2023 - 2026 Survival")
 
+## Survival Proportion from 23-26
+dats23 %>%
+  mutate(SurvProp_23_26 = (dats26$ARFR.Count)/(dats23$ARFR.Count)) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=SurvProp_23_26, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2023 - 2026 Proportion of Seeds Surviving")
+# Might be better to display this data in a chart
+  
+
+## Survival from each annual transition, 23-24, 24-25, 25-26
+dats23 %>%
+  mutate(SurvProp_23_24 = dats2406$ARFR.Count/dats23$ARFR.Count) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=SurvProp_23_24, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2023 - 2024 Proportion of Seeds Survived")
+# These results look to be as expected
+
+dats2406 %>%
+  mutate(SurvProp_24_25 = dats25$ARFR.Count/dats2406$ARFR.Count) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=SurvProp_24_25, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2024 - 2025 Proportion of Seeds Survived")
+# There is a major outlier here in PC with proportion surviving being greater than 10. This means there were a lot more ARFR in this plot in 2025 than there were in 2024 even though no seeds were added. Necessary to compare these results with the reproductive cover to see if there was just a lot of reproduction in that plot or there was an error in counting.
+
+dats25 %>%
+  mutate(SurvProp_25_26 = dats26$ARFR.Count/dats25$ARFR.Count) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=SurvProp_25_26, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2025 - 2026 Proportion of Seeds Survived")
+# These results make sense with respect to all of the previous figs. EP survival is the lowest with about 0 seeds across all seed mixes, corresponding with the initial seed survival prop from 2023-2026. PC has survival from 0-2 which also is reasonable. The mix that had the outlier in the last plot is now looking on par with the rest of the survival scores.
+
+## Growth: changes in total cover overtime, 24-25, 25-26
+## Proportion repro (repro cover divided by total cover) 
+## Relative size (total cover/ number of plants)
 
 
 
