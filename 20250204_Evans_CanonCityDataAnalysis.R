@@ -33,7 +33,7 @@ calcSE <- function(x){sd(x, na.rm=TRUE)/sqrt(length(x))}
 ## SET WORKING DIRECTORY --------------------------------------------------------------------------
 #setwd("C:/Users/april.goebl/OneDrive - Denver Botanic Gardens/AGoebl_NonProject_WorkRelated/BLM_Restoration_Project")
 #setwd("C:/Users/april.goebl/Denver Botanic Gardens/Conservation - Restoration/BLM-Grassland/CanyonCity")
-setwd("/Users/mikaelyevans/Desktop/EvansDBG/BLM_Restoration_Project")
+setwd("/Users/mikaelyevans/Desktop/DBG/BLM/Code/BLM_Restoration_Project")
 # setwd("C:/Users/mikaely.evans/Desktop/EvansDBG/BLM_Restoration_Project")
 ## ------------------------------------------------------------------------------------------------
 
@@ -292,24 +292,6 @@ dats %>%
   ggplot(aes(x = as.factor(year), y = ARFR.Reproductive.Percent.Cover)) +
   geom_boxplot() +
   labs(x = "Year", y = "ARFR Reproductive Plot Cover Percentage")
-dats %>%
-  group_by(Plot.Number) %>%
-  ggplot(aes(x = as.factor(year), y = ARFR.Count, col = Plot.Number)) +
-  geom_jitter() +
-  labs(x = "Year", y = "ARFR Count") +
-  theme(legend.position = "none")
-dats %>%
-  group_by(Plot.Number) %>%
-  ggplot(aes(x = as.factor(year), y = ARFR.Percent.Cover, col = Plot.Number)) +
-  geom_jitter() +
-  labs(x = "Year", y = "ARFR Plot Cover Percentage") +
-  theme(legend.position = "none")
-dats %>%
-  group_by(Plot.Number) %>%
-  ggplot(aes(x = as.factor(year), y = ARFR.Reproductive.Percent.Cover, col = Plot.Number)) +
-  geom_jitter() +
-  labs(x = "Year", y = "ARFR Reproductive Percent Cover") +
-  theme(legend.position = "none")
 
 
 ## Analysis ideas:
@@ -365,6 +347,7 @@ dats23 %>%
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   labs(x = "Seed Mix", y = "2023 - 2024 Proportion of Seeds Survived")
 # These results look to be as expected, could calculate number of plots for each seed mix that saw increases/decreases
+
 dats23 %>%
   mutate(SurvTot_23_24 = dats2406$ARFR.Count - dats23$ARFR.Count) %>%
   group_by(Site, Plot.Number) %>%
@@ -557,6 +540,21 @@ dats %>%
   labs(y = "Relative Size (cm/individual)", y = "Seed Mixes", legend = "Seed Mixes")
 
 
+## Some stats
+## Survival
+dats_stats <- dats %>%
+  group_by(Plot.Number, Site, SeedMix, Contents) %>%
+  summarise(Surv_23_24 = dats2406$ARFR.Count - dats23$ARFR.Count,
+            Surv_24_25 = dats25$ARFR.Count - dats2406$ARFR.Count,
+            Surv_25_26 = dats26$ARFR.Count - dats25$ARFR.Count)
+
+lm_Surv_23_26 <- lm()
+## Growth
+## Reproduction
+## Relative Size
+
+
+
 ## Change zeros to NAs in 2023, 2024, 2025, 2026 counts just for surv estimates
 dats23temp <- dats23
 dats23temp$ARFR.Count[dats23temp$ARFR.Count==0] <- NA
@@ -689,13 +687,6 @@ for (ee in 1:length(unique(dats$Contents))) {
   lines(1:2, c(CovrAvgs.PC$Covr_MN[ee],CovrAvgs.EP$Covr_MN[ee]), col=CovrAvgs.PC$MixCol[ee], pch=19, cex=1.5)
   
 }
-
-
-# Proportion repro (repro cover divided by total cover) 
-
-# Relative size (total cover/ number of plants)
-
-
 
 
 ## Survival --------------------------------------------
