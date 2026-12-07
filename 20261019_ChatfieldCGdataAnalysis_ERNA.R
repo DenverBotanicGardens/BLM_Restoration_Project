@@ -551,7 +551,10 @@ nrow(phenoInconsist[phenoInconsist$checkType=="Within Yr",])
 head(phenoInconsist)
 phenoInconsist.23 <- phenoInconsist[phenoInconsist$currYr==2023 & phenoInconsist$checkType=="Within Yr",]
 phenoInconsist.24 <- phenoInconsist[phenoInconsist$currYr==2024 & phenoInconsist$checkType=="Within Yr",]
-##* not started this set (160), start with ID 905 **
+
+## In analysis, don't skip rows in 2023 if NAs for phenology present. There was one date where zeros weren't entered largely ** OR FIX THIS 
+## ** if NA in pheno 6/20 and 0 in pheno 6/27, change 6/20 to 0 **  
+## In analysis, could skip rows in 2024 if NAs for phenology present. 
 ## ----------------------------------------------------------------------------------------------
 
 
