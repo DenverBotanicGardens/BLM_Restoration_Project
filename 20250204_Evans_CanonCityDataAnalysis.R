@@ -605,7 +605,14 @@ summary(lm_Surv_23_26_C)
 lm_Surv_23_26_M <- lm(Count23_26 ~ SeedMix + Site, data = dats_stats)
 summary(lm_Surv_23_26_M)
 
+lm_SurvAll <- lm(ARFR.Count ~ SeedMix + Site + year, data = dats)
+summary(lm_SurvAll)
+
+lm_SurvAll_2 <- lm(ARFR.Count ~ SeedMix*Site*year, data = dats)
+summary(lm_SurvAll_2)
+
 ## Growth
+
 lm_Growth_24_25_C <- lm(PercCover24_25 ~ Contents + Site, data = dats_stats)
 summary(lm_Growth_24_25_C)
 
@@ -618,9 +625,42 @@ summary(lm_Growth_25_26_C)
 lm_Growth_25_26_M <- lm(PercCover25_26 ~ SeedMix + Site, data = dats_stats)
 summary(lm_Growth_25_26_M)
 
+lm_GrowthAll <- lm(ARFR.Percent.Cover ~ SeedMix + Site + year, data = dats)
+summary(lm_GrowthAll)
+
+lm_GrowthAll_2 <- lm(ARFR.Percent.Cover ~ SeedMix*Site*year, data = dats)
+summary(lm_GrowthAll_2)
+
 ## Reproduction
+
+lm_Repro_24_25_C <- lm(ReproPercCover24_25 ~ Contents + Site, data = dats_stats)
+summary(lm_Repro_24_25_C)
+
+lm_Repro_24_25_M <- lm(ReproPercCover24_25 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Repro_24_25_M)
+
+lm_Repro_25_26_C <- lm(ReproPercCover25_26 ~ Contents + Site, data = dats_stats)
+summary(lm_Repro_25_26_C)
+
+lm_Repro_25_26_M <- lm(ReproPercCover25_26 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Repro_25_26_M)
+
+lm_ReproAll <- lm(ARFR.Reproductive.Percent.Cover ~ SeedMix + Site + year, data = dats)
+summary(lm_ReproAll)
+
+lm_ReproAll_2 <- lm(ARFR.Reproductive.Percent.Cover ~ SeedMix*Site*year, data = dats)
+summary(lm_ReproAll_2)
+
 ## Relative Size
 
+datsRS <- dats %>%
+  mutate(RelSize = ARFR.Percent.Cover/ARFR.Count)
+
+lm_RelSizeAll <- lm(RelSize ~ SeedMix + Site + year, data = datsRS)
+summary(lm_RelSizeAll)
+
+lm_RelSizeAll_2 <- lm(RelSize ~ SeedMix*Site*year, data = datsRS)
+summary(lm_RelSizeAll_2)
 
 
 ## Change zeros to NAs in 2023, 2024, 2025, 2026 counts just for surv estimates
