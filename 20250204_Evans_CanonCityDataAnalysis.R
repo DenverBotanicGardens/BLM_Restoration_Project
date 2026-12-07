@@ -368,6 +368,7 @@ dats2406 %>%
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   labs(x = "Seed Mix", y = "2024 - 2025 Proportion of Seeds Survived")
 # There is a major outlier here in PC with proportion surviving being greater than 10. This means there were a lot more ARFR in this plot in 2025 than there were in 2024 even though no seeds were added. Necessary to compare these results with the reproductive cover to see if there was just a lot of reproduction in that plot or there was an error in counting.
+
 dats2406 %>%
   mutate(SurvTot_24_25 = dats25$ARFR.Count - dats2406$ARFR.Count) %>%
   group_by(Site, Plot.Number) %>%
@@ -441,6 +442,52 @@ dats2406 %>%
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   labs(x = "Seed Mix", y = "2024 - 2025 Change in Total Percent Cover")
 # Trend of growth across both sites, more growth in PC
+
+dats2406 %>%
+  mutate(PropCov_24_25 = (dats25$ARFR.Percent.Cover)/(dats2406$ARFR.Percent.Cover)) %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=PropCov_24_25, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2024 - 2025 Change in Proportion Percent Cover")
+
+dats2406 %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=ARFR.Percent.Cover, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2024 Percent Cover")
+
+dats25 %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=ARFR.Percent.Cover, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2025 Percent Cover")
+
+dats25 %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=SeedMix, y=ARFR.Percent.Cover, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2025 Percent Cover")
+
+dats26 %>%
+  group_by(Site, Plot.Number) %>%
+  ggplot(aes(x=Contents, y=ARFR.Percent.Cover, fill=SeedMix)) +
+  geom_boxplot() +
+  facet_wrap(~Site) +
+  theme(axis.text.x = element_blank()) +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  labs(x = "Seed Mix", y = "2026 Percent Cover")
 
 dats25 %>%
   mutate(TotCov_25_26 = dats26$ARFR.Percent.Cover - dats25$ARFR.Percent.Cover) %>%
