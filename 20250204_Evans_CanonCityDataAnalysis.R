@@ -122,8 +122,6 @@ dats[dats$Treatment=="17" & dats$ARFR.Count==1,]
 ## Remove negative control rows
 dats <- dats[dats$Treatment != "17",] #Negative controls
 
-
-
 ## Add column for number of seeds planted 
 dats$NumSeeds <- 400
 
@@ -136,6 +134,10 @@ dats$SeedMix <- as.factor(dats$SeedMix)
 ## Rename mix types
 dats$Contents <- str_replace(dats$Contents, "mix_s", "mix_c")
 dats$Contents <- str_replace(dats$Contents, "mix_d", "mix_b")
+
+## ME - Adding year column
+dats <- dats %>%
+  mutate(Date_parsed = mdy_hm(Date), year = year(Date_parsed))
 ## ------------------------------------------------------------------------------------------------
 
 
@@ -271,9 +273,6 @@ dats$ARFR.Reproductive.Percent.Cover <- ifelse(dats$ARFR.Count == 0, NA, dats$AR
 
 
 ## Mikaely Evans Analysis
-
-dats <- dats %>%
-  mutate(Date_parsed = mdy_hm(Date), year = year(Date_parsed))
 
 # Preliminary looks
 dats %>%
@@ -454,6 +453,10 @@ dats25 %>%
   labs(x = "Seed Mix", y = "2025 - 2026 Change in Total Percent Cover")
 # Trend of cover loss in both plots, also greater loss in PC
 
+avgCover_dats <- dats %>%
+  mutate(avgCover = mean(ARFR.Percent.Cover, na.rm=TRUE), .by = c(SeedMix, year, Site)) %>%
+  filter(year %in% c(2023, 2024), Site == "PC")
+
 dats %>%
   mutate(avgCover = mean(ARFR.Percent.Cover, na.rm=TRUE), .by = c(SeedMix, year, Site)) %>%
   ggplot(aes(x = year, y = avgCover, colour = SeedMix)) +
@@ -482,6 +485,30 @@ dats %>%
   mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
          SiteYear = paste(Site, year, sep = " ")) %>%
   ggplot(aes(x = SeedMix, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ SiteYear) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
+
+dats %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  filter(year %in% c(2025,2026), ARFR.Reproductive.Percent.Cover > 0) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
+         SiteYear = paste(Site, year, sep = " ")) %>%
+  ggplot(aes(x = SeedMix, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ SiteYear) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
+
+dats %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  filter(year %in% c(2025,2026), ARFR.Reproductive.Percent.Cover > 0) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
+         SiteYear = paste(Site, year, sep = " ")) %>%
+  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
   geom_boxplot() +
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   facet_wrap(~ SiteYear) +
@@ -541,15 +568,56 @@ dats %>%
 
 
 ## Some stats
-## Survival
-dats_stats <- dats %>%
-  group_by(Plot.Number, Site, SeedMix, Contents) %>%
-  summarise(Surv_23_24 = dats2406$ARFR.Count - dats23$ARFR.Count,
-            Surv_24_25 = dats25$ARFR.Count - dats2406$ARFR.Count,
-            Surv_25_26 = dats26$ARFR.Count - dats25$ARFR.Count)
 
-lm_Surv_23_26 <- lm()
+dats_stats <- dats %>%
+  group_by(Plot.Number, Site, SeedMix, Contents, year) %>%
+  summarise(mean_Count = mean(ARFR.Count, na.rm = TRUE),
+            mean_PercCover = mean(ARFR.Percent.Cover, na.rm = TRUE),
+            mean_ReproPercCover = mean(ARFR.Reproductive.Percent.Cover, na.rm = TRUE),
+            .groups = "drop") %>%
+  pivot_wider(names_from = year,
+              values_from = c(mean_Count, mean_PercCover, mean_ReproPercCover)) %>%
+  mutate(Count23_24 = mean_Count_2024 - mean_Count_2023,
+         Count24_25 = mean_Count_2025 - mean_Count_2024,
+         Count25_26 = mean_Count_2026 - mean_Count_2025,
+         Count23_26 = mean_Count_2026 - mean_Count_2023,
+         PercCover23_24 = mean_PercCover_2024 - mean_PercCover_2023,
+         PercCover24_25 = mean_PercCover_2025 - mean_PercCover_2024,
+         PercCover25_26 = mean_PercCover_2026 - mean_PercCover_2025,
+         PercCover23_26 = mean_PercCover_2026 - mean_PercCover_2023,
+         ReproPercCover23_24 = mean_ReproPercCover_2024 - mean_ReproPercCover_2023,
+         ReproPercCover24_25 = mean_ReproPercCover_2025 - mean_ReproPercCover_2024,
+         ReproPercCover25_26 = mean_ReproPercCover_2026 - mean_ReproPercCover_2025,
+         ReproPercCover23_26 = mean_ReproPercCover_2026 - mean_ReproPercCover_2023)
+
+## Survival
+
+lm_Surv_23_24_C <- lm(Count23_24 ~ Contents + Site, data = dats_stats)
+summary(lm_Surv_23_24_C)
+plot(lm_Surv_23_24_C)
+
+lm_Surv_23_24_M <- lm(Count23_24 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Surv_23_24_M)
+
+lm_Surv_23_26_C <- lm(Count23_26 ~ Contents + Site, data = dats_stats)
+summary(lm_Surv_23_26_C)
+
+lm_Surv_23_26_M <- lm(Count23_26 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Surv_23_26_M)
+
 ## Growth
+lm_Growth_24_25_C <- lm(PercCover24_25 ~ Contents + Site, data = dats_stats)
+summary(lm_Growth_24_25_C)
+
+lm_Growth_24_25_M <- lm(PercCover24_25 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Growth_24_25_M)
+
+lm_Growth_25_26_C <- lm(PercCover25_26 ~ Contents + Site, data = dats_stats)
+summary(lm_Growth_25_26_C)
+
+lm_Growth_25_26_M <- lm(PercCover25_26 ~ SeedMix + Site, data = dats_stats)
+summary(lm_Growth_25_26_M)
+
 ## Reproduction
 ## Relative Size
 
