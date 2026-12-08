@@ -624,6 +624,34 @@ dats_stats %>%
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(), axis.text.x = element_blank()) +
   labs(x = "Seed Mix Type", y = "2026/2025 Plot Cover Proportion", color = "Seed Mix")
 
+dats_stats_long <- dats_stats %>%
+  mutate(Prop_24_25 = ARFR.Percent.Cover_2025/ARFR.Percent.Cover_2024,
+         Prop_25_26 = ARFR.Percent.Cover_2026/ARFR.Percent.Cover_2025) %>%
+  pivot_longer(cols = c(Prop_24_25, Prop_25_26),
+               names_to = "Transition_Year",
+               values_to = "Proportion")
+
+dats_stats_long %>%
+  group_by(SeedMix, Site, Transition_Year) %>%
+  ggplot(aes(x = SeedMix, y = Proportion, color = Transition_Year)) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  stat_summary(fun.data = mean_sdl, fun.args = list(mult = 1), geom = "errorbar", width = 0.2) +
+  scale_color_manual(values = c("darkslategray4", "darkslategrey"), labels = c("Prop_24_25" = "2024 - 2025", "Prop_25_26" = "2025 - 2026")) +
+  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Close", "Single" = "No Mix")) +
+  facet_wrap(~Site) +
+  theme_bw() +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(),) +
+  labs(x = "Seed Mix Type", y = "Plot Cover Proportion", color = "Transition Year")
+
+Yearly_Growth <- dats_stats %>%
+  group_by(SeedMix, Site) %>%
+  summarise(meanGrowth23 = mean(ARFR.Percent.Cover_2023, na.rm = TRUE),
+            meanGrowth24 = mean(ARFR.Percent.Cover_2024, na.rm = TRUE),
+            meanGrowth25 = mean(ARFR.Percent.Cover_2025, na.rm = TRUE),
+            meanGrowth26 = mean(ARFR.Percent.Cover_2026, na.rm = TRUE))
+
+View(Yearly_Growth)
+  
 
 ## Proportion repro (repro cover divided by total cover)
 # 2025 and 2026 (2024 is a little messy so first did without)
@@ -637,7 +665,7 @@ dats %>%
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   facet_wrap(~ SiteYear) +
   theme(axis.text.x = element_blank()) +
-  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", legend = "Seed Mixes")
+  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", fill = "Seed Mixes")
 
 dats %>%
   drop_na(ARFR.Reproductive.Percent.Cover) %>%
