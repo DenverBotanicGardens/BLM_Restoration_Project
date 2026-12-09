@@ -703,6 +703,15 @@ repro_long %>%
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
   labs(x = "Seed Mixes", y = "Plot Cover Percentage", fill = "Cover Type")
 
+Yearly_Reproductive <- dats_stats %>%
+  group_by(SeedMix, Site) %>%
+  summarise(meanRepro23 = mean(ARFR.Reproductive.Percent.Cover_2023, na.rm = TRUE),
+            meanRepro24 = mean(ARFR.Reproductive.Percent.Cover_2024, na.rm = TRUE),
+            meanRepro25 = mean(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
+            meanRepro26 = mean(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE))
+
+View(Yearly_Reproductive)
+
 dats %>%
   drop_na(ARFR.Reproductive.Percent.Cover) %>%
   filter(year %in% c(2025,2026)) %>%
@@ -787,15 +796,22 @@ dats %>%
   facet_wrap(~SiteYear) +
   labs(y = "Relative Size (cm/individual)", y = "Seed Mixes", legend = "Seed Mixes")
 
+dats %>%
+  filter(year != 2023) %>%
+  mutate(RelSize = ARFR.Percent.Cover/ARFR.Count) %>%
+  ggplot(aes(x = SeedMix, y = RelSize, color = SeedMix)) +
+  stat_summary(fun = mean, geom = "point", size = 3) +
+  stat_summary(fun.data = mean_sdl, fun.args = list(mult = 1), geom = "errorbar", width = 0.2) +
+  scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~SiteYear) +
+  theme_bw() +
+  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Close", "Single" = "No Mix")) +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
+  labs(y = "Relative Size (cm²)", x = "Seed Mixes", color = "Seed Mixes")
 
-Yearly_Reproductive <- dats_stats %>%
-  group_by(SeedMix, Site) %>%
-  summarise(meanRepro23 = mean(ARFR.Reproductive.Percent.Cover_2023, na.rm = TRUE),
-            meanRepro24 = mean(ARFR.Reproductive.Percent.Cover_2024, na.rm = TRUE),
-            meanRepro25 = mean(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
-            meanRepro26 = mean(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE))
 
-View(Yearly_Reproductive)
+
+
 
 
 ## Some stats
