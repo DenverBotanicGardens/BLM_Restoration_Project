@@ -658,14 +658,50 @@ View(Yearly_Growth)
 dats %>%
   drop_na(ARFR.Reproductive.Percent.Cover) %>%
   filter(year %in% c(2025,2026)) %>%
-  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover,
-         SiteYear = paste(Site, year, sep = " ")) %>%
+  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover) %>%
   ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
   geom_boxplot() +
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   facet_wrap(~ SiteYear) +
   theme(axis.text.x = element_blank()) +
   labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", fill = "Seed Mixes")
+
+dats %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  filter(year %in% c(2025,2026)) %>%
+  mutate(PropRep = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover) %>%
+  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+  facet_wrap(~ SiteYear) +
+  theme(axis.text.x = element_blank()) +
+  labs(x = "Seed Mixes", y = "Non-Reproductive Plot Cover", fill = "Seed Mixes")
+
+repro_long <- dats %>%
+  drop_na(ARFR.Reproductive.Percent.Cover) %>%
+  filter(year %in% c(2025, 2026)) %>%
+  mutate(totalNoRepCov = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover,
+         totalNoCov = 100 - ARFR.Percent.Cover) %>%
+  group_by(SeedMix, SiteYear) %>%
+  summarise(meanRepCov = mean(ARFR.Reproductive.Percent.Cover, na.rm = TRUE),
+         meanNoRepCov = mean(totalNoRepCov, na.rm = TRUE),
+         meanNoCov = mean(totalNoCov, na.rm = TRUE),
+         .groups = "drop") %>%
+  pivot_longer(cols = c(meanRepCov, meanNoRepCov, meanNoCov),
+               names_to = "Cover",
+               values_to = "Cover_Percent") %>%
+  mutate(Cover = fct_relevel(Cover, "meanRepCov", "meanNoRepCov", "meanNoCov"))
+
+repro_long %>%
+  group_by(SeedMix) %>%
+  ggplot(aes(x = SeedMix, y = Cover_Percent, fill = Cover)) +
+  geom_col() +
+  scale_fill_manual(values = c("cornflowerblue", "cornsilk", "cornsilk4"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
+  facet_wrap(~ SiteYear) +
+  theme_bw() +
+  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Close", "Single" = "No Mix")) +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
+  labs(x = "Seed Mixes", y = "Plot Cover Percentage", fill = "Cover Type")
 
 dats %>%
   drop_na(ARFR.Reproductive.Percent.Cover) %>%
@@ -750,6 +786,16 @@ dats %>%
   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
   facet_wrap(~SiteYear) +
   labs(y = "Relative Size (cm/individual)", y = "Seed Mixes", legend = "Seed Mixes")
+
+
+Yearly_Reproductive <- dats_stats %>%
+  group_by(SeedMix, Site) %>%
+  summarise(meanRepro23 = mean(ARFR.Reproductive.Percent.Cover_2023, na.rm = TRUE),
+            meanRepro24 = mean(ARFR.Reproductive.Percent.Cover_2024, na.rm = TRUE),
+            meanRepro25 = mean(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
+            meanRepro26 = mean(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE))
+
+View(Yearly_Reproductive)
 
 
 ## Some stats
