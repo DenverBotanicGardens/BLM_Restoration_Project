@@ -84,7 +84,6 @@ ERNA24.bm <- read.csv(file="Chatfield/2024_data/20261203_ChatfieldBMdata2024_ERN
 
 ERNA.SdZn <- read.csv(file="AGoebl/Seeds/20231215_ERNA_LatLongSdZn_hexcodes.csv",sep=",",header=TRUE,dec=".")
 ERNA.biovar <- readRDS("AGoebl/Seeds/20240131_ERNA_BiovarsAvg1980_2021")
-#ERNA.bioVarCG <- readRDS("AGoebl/Seeds/20240207_Chatfield_Biovars2022")
 ## ----------------------------------------------------------------------------------------------
 
 
@@ -235,7 +234,7 @@ ERNA23[ERNA23$Survival_20230914 - floor(ERNA23$Survival_20230914) != 0,]
 ERNA23[ERNA23$Survival_20231013 - floor(ERNA23$Survival_20231013) != 0,]
 tail(ERNA23[ERNA23$Survival_20231013 - floor(ERNA23$Survival_20231013) != 0,], n=24)
 
-## Check that biomass is only numeric
+## Check that biomass is only numeric (no field size measurements taken in 2023)
 is.numeric(ERNA23$AboveGroundBiomass_g)
 is.numeric(ERNA23$ReproBiomass_g)
 
@@ -543,6 +542,9 @@ phenoInconsist.24 <- phenoInconsist[phenoInconsist$currYr==2024 & phenoInconsist
 
 
 
+
+
+
 ## ERNA - DATA MODS ----------------------------------------------------
 ## Add Source column where source name format matches Source in main data frame
 ERNA.SdZn$Source <- str_replace(ERNA.SdZn$Code, "10-SOS", "")
@@ -598,7 +600,8 @@ ERNAcomb.d <- left_join(ERNAcomb.d, ERNA.biovar, by="Source")
 
 ## SAVE COMBINED DATA 
 write.csv(ERNAcomb.d, "Chatfield/20261208_ChatfieldDataClean22_26_ERNA.csv", row.names=FALSE)
-
+write.csv(ERNA.SdZn, "AGoebl/Seeds/20261209_ERNA_SdZnEtc.csv", row.names=FALSE)
+write.csv(ERNA.biovar, "AGoebl/Seeds/20261209_ERNA_BioVarEtc.csv", row.names=FALSE)
 
 
 
