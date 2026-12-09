@@ -24,15 +24,15 @@ setwd("C:/Users/april.goebl/Denver Botanic Gardens/Conservation - Restoration/BL
 
 
 ## ADD AND COMBINE FILES FOR GWAS/ GEA -----------------------------------------
-ERNApheno <- read.csv(file="AGoebl/ProjectWriteupsAndSlides/ERNA_ms/20241018_ChatfieldPhenotypes_2022.2023_ERNA.csv", sep=",", header=TRUE, dec=".")
+ERNAphenot <- read.csv(file="AGoebl/ProjectWriteupsAndSlides/ERNA_ms/20241018_ChatfieldPhenotypes_2022.2023_ERNA.csv", sep=",", header=TRUE, dec=".")
 ERNAfam <- read.csv(file="AGoebl/ProjectWriteupsAndSlides/ERNA_ms/ERNA_biallelic_individ60miss_hetexcess_depthmin3max15_sitemiss0.8_mq40.fam", sep="\t", header=FALSE)
 
 ## Add new ID column to match fam file
-ERNApheno$IDnew <- paste0("AG_ERNA_", ERNApheno$ID)
+ERNAphenot$IDnew <- paste0("AG_ERNA_", ERNAphenot$ID)
 
 ## Add desired phenotype for relevant indivs to fam file
 colnames(ERNAfam) <- c("IDnew","V2","V3","V4","V5","V6")
-ERNAfam <- left_join(ERNAfam, (ERNApheno %>% select(IDnew,DaysToFlwr2023)), by="IDnew")
+ERNAfam <- left_join(ERNAfam, (ERNAphenot %>% select(IDnew,DaysToFlwr2023)), by="IDnew")
 ## Remove column with all -9
 ERNAfam <- ERNAfam %>% select(1:5,7)
 colnames(ERNAfam) <- NULL
@@ -77,55 +77,63 @@ for (cc in chr.list) {
 ERNA <- read.csv(file="Chatfield/20261208_ChatfieldDataClean22_26_ERNA.csv",sep=",", header=TRUE, dec=".")
 
 #ERNA.bioVarCG <- readRDS("AGoebl/Seeds/20240207_Chatfield_Biovars2022")
-## ----------------------------------------------------------------------------------------------
 
 
 str(ERNA)
 
-ERNA22$Source <- as.factor(ERNA22$Source)
-ERNA22$Block <- as.factor(ERNA22$Block)
-ERNA22$ID <- as.factor(ERNA22$ID)
-ERNA23$Survival_20231013 <- as.integer(as.character(ERNA23$Survival_20231013))
-ERNA23$Flowering_20231013 <- as.integer(as.character(ERNA23$Flowering_20231013))
+## ** Why is there an NA in source? **
 
-
-
-
-
-## **********************************************************************************************
-
-## ** START NEW SCRIPT FOR ANALYSIS *** 
-
-
-## **********************************************************************************************
-## In analysis, could skip rows in 2023 if NAs for phenology present.  
-## In analysis, could skip rows in 2024 if NAs for phenology present. 
+ERNA$Source <- as.factor(ERNA$Source)
+ERNA$Block <- as.factor(ERNA$Block)
+ERNA$ID <- as.factor(ERNA$ID)
 ## ----------------------------------------------------------------------------------------------
 
 
-## ERNA 2023 - CREATE FLOWERING/ PHENOLOGY VARIABLE(S) ---------------------------------------------
-## For 2023, estimate days to 1st flwr & if flowered at all based on '1' in any pheno survey (not just last as not always consistent)
-## ** only use 1s after 0 was recorded, not if only NAs precede 1s **
 
-#ERNA.Pheno <- ERNA23 %>% dplyr::select(starts_with("Flowering"))
-#min(ERNA.Pheno, na.rm=TRUE)
-#max(ERNA.Pheno, na.rm=TRUE)
+
+
+
+## **********************************************************************************************
+
+## ERNA - CREATE FLOWERING/ PHENOLOGY VARIABLE(S) ---------------------------------------------
+## For 2023 and 2024, estimate days to 1st flwr & if flowered at all based on '1' in any pheno survey
+## ** Only use 1s after 0 was recorded, not if only NAs precede 1s? **
+## ** In analysis, could skip rows in 2023 if NAs for phenology present ** 
+## **In analysis, could skip rows in 2024 if NAs for phenology present **
+
+
 
 ## Calculate days to first flower 
-ERNA.StartDate <- as.Date("2023-01-01")
-ERNA.PhenoCol.List <- colnames(ERNA23)[grepl("Flowering*", colnames(ERNA23))]   #Obtain phenology column names
-ERNA.Pheno.List <- str_replace(ERNA.PhenoCol.List, "Flowering_", "")            #Obtain just date from phenology columns
-ERNA.Pheno.List <- as.Date(ERNA.Pheno.List, "%Y%m%d")
-ERNA.DaysToFlwr <- ERNA.Pheno.List - ERNA.StartDate                             #Calculate days from Jan 1 to each phenology survey 
+ERNA.startDate23 <- as.Date("2023-01-01")
+ERNA.startDate24 <- as.Date("2024-01-01")
+
+ERNA.phenoCols23 <- grep("^Phenology_2023", names(ERNA), value=TRUE)           #Get column names for phenology in 2023
+ERNA.phenoCols24 <- grep("^Phenology_2024", names(ERNA), value=TRUE)           #Get column names for phenology in 2024
+
+ERNA.phenoDate23 <- str_replace(ERNA.phenoCols23, "Phenology_", "")            #Obtain just date from phenology columns
+ERNA.phenoDate23 <- as.Date(ERNA.phenoDate23, "%Y%m%d")
+ERNA.phenoDate24 <- str_replace(ERNA.phenoCols24, "Phenology_", "")            
+ERNA.phenoDate24 <- as.Date(ERNA.phenoDate24, "%Y%m%d")
+
+DaysToFlwr23 <- ERNA.phenoDate23 - ERNA.startDate23                             #Calculate days from Jan 1 to each phenology survey 
+DaysToFlwr24 <- ERNA.phenoDate24 - ERNA.startDate24                             #Calculate days from Jan 1 to each phenology survey 
+
 
 ## Loop over each phenology column & enter the num days since Jan 1 when a 1 (bud or later repro stage) first appears
-ERNA23$DaysToFlwr <- NA
-for (pp in 1:length(ERNA.PhenoCol.List)) {
-  ERNA23$DaysToFlwr[ERNA23[,ERNA.PhenoCol.List[pp]]==1 & is.na(ERNA23$DaysToFlwr)] <- as.integer(ERNA.DaysToFlwr)[pp]
+ERNA$DaysToFlwr23 <- NA
+for (pp in 1:length(ERNA.phenoCols23)) {
+     ERNA$DaysToFlwr23[ERNA[,ERNA.phenoCols23[pp]]==1 & is.na(ERNA$DaysToFlwr23)] <- as.integer(DaysToFlwr23)[pp]
 }
-ERNA23 %>% group_by(Source) %>% dplyr::summarise(Pheno_Avg=mean(DaysToFlwr,na.rm=TRUE))
+print(ERNA %>% group_by(Source) %>% dplyr::summarise(phenoAvg23=mean(DaysToFlwr23,na.rm=TRUE)), n=20)
 
-## Make a flowered Yes or No column
+ERNA$DaysToFlwr24 <- NA
+for (pp in 1:length(ERNA.phenoCols24)) {
+  ERNA$DaysToFlwr24[ERNA[,ERNA.phenoCols24[pp]]==1 & is.na(ERNA$DaysToFlwr24)] <- as.integer(DaysToFlwr24)[pp]
+}
+print(ERNA %>% group_by(Source) %>% dplyr::summarise(phenoAvg24=mean(DaysToFlwr24,na.rm=TRUE)), n=20)
+
+
+## Make a flowered Yes or No column for 23-26
 ERNA23$FlwrYesNo <- NA 
 ERNA23$FlwrYesNo[!is.na(ERNA23$DaysToFlwr)] <- 1                               #If there's a value in Days to Flwr, then enter Yes
 ERNA23$FlwrYesNo[is.na(ERNA23$DaysToFlwr) & ERNA23$Survival_20231013==1] <- 0  #If plt alive and didn't flw, enter No
@@ -133,7 +141,6 @@ nrow(ERNA23[ERNA23$FlwrYesNo==0,])                                             #
 #ERNA23 %>% group_by(Source) %>% dplyr::summarise(FlwrYesNo_Avg=mean(FlwrYesNo,na.rm=TRUE)) #Or could try sum and/or NUM=n()
 
 
-## *** ESTIMATE PHENOLOGY FROM 2024 AS WELL ****
 ## ---------------------------------------------------------------
 ## ---------------------------------------------------------------
 
@@ -177,7 +184,7 @@ str(ERNA23$ReproBiomass_g)
 ## ---------------------------------------------------------------
 
 
-
+## ----------------------------------------------------------------------------------------------
 ## ERNA - ESTIMATE SURVIVAL 
 ## 2022
 ## ******

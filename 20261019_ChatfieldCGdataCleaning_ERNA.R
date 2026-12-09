@@ -515,7 +515,7 @@ survInconsist.25to26 <- survInconsist[survInconsist$currYr==2026 & survInconsist
 
 ## Check for consistency in flowering across each year (for 2023-2024)
 ## i.e. Check that phenology only increases or stays the same; once flowering=1, it shouldn't go back to 0 within that year
-ERNA.phenoCols <- grep("^Phenology_", names(ERNAcomb.d), value=TRUE) #Get column names for phenology columns
+ERNA.phenoCols <- grep("^Phenology_", names(ERNAcomb.d), value=TRUE)                  #Get column names for phenology columns
 ERNA.phenoCols <- grep("_2022|_2025|_2026", ERNA.phenoCols, invert=TRUE, value=TRUE)  #Keep only 23-24 flowering data 
 phenoLong <- ERNAcomb.d %>% select(c("ID", all_of(ERNA.phenoCols))) %>% 
   pivot_longer(cols=all_of(ERNA.phenoCols), names_to="Date", names_pattern="^Phenology_(.*)$", values_to="Phenology") %>%
