@@ -12,6 +12,7 @@ rm(list=ls())
 library(dplyr)
 library(stringr)
 library(tidyr)
+library(lme4)
 
 calcSE <- function(x){sd(x, na.rm=TRUE)/sqrt(length(x))}
 ## -----------------------------------------------------------------------------
@@ -560,24 +561,25 @@ legend("center", unique(ERNA.mn$SdZnAbbrev[order(ERNA.mn$SdZnOrder)]),
 
 
 ## Probability of flowering by year
-par(mfrow=c(2,2))
+par(mfrow=c(1,4))
+## ** add margin option to decrease white space **
 barplot(ERNA.mn$FlwrYesNo23_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2023", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+        names=ERNA.mn$PopAbbrev, main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
 arrows(barXvals, ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, barXvals, ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
        angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo24_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2024", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+        names=ERNA.mn$PopAbbrev, main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
 arrows(barXvals, ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, barXvals, ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
        angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo25_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2025", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+        names=ERNA.mn$PopAbbrev, main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
 arrows(barXvals, ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, barXvals, ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
        angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo26_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2026", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+        names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
 arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
        angle=90, length=0, col="black")
 
@@ -585,16 +587,16 @@ arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.m
 
 
 ## Days to flowering by year
-par(mfrow=c(1,2))
-barplot(ERNA.mn$DaysToFlwr23_MN, xlab=NA, ylab="Days to first flower", cex.lab=1.2, las=2, ylim=c(0,259),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$DaysToFlwr23_MN+ERNA.mn$DaysToFlwr23_SE, barXvals, ERNA.mn$DaysToFlwr23_MN-ERNA.mn$DaysToFlwr23_SE,
-       angle=90, length=0, col="black")
+#par(mfrow=c(1,2))
+#barplot(ERNA.mn$DaysToFlwr23_MN, xlab=NA, ylab="Days to first flower", cex.lab=1.2, las=2, ylim=c(0,259),
+#        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
+#arrows(barXvals, ERNA.mn$DaysToFlwr23_MN+ERNA.mn$DaysToFlwr23_SE, barXvals, ERNA.mn$DaysToFlwr23_MN-ERNA.mn$DaysToFlwr23_SE,
+#       angle=90, length=0, col="black")
 
-barplot(ERNA.mn$DaysToFlwr24_MN, xlab=NA, ylab="Days to first flower", cex.lab=1.2, las=2, ylim=c(0,259),
-        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, barXvals, ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE,
-       angle=90, length=0, col="black")
+#barplot(ERNA.mn$DaysToFlwr24_MN, xlab=NA, ylab="Days to first flower", cex.lab=1.2, las=2, ylim=c(0,259),
+#        names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
+#arrows(barXvals, ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, barXvals, ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE,
+#       angle=90, length=0, col="black")
 ## ---------------------------------------------------
 
 
@@ -608,8 +610,8 @@ arrows(barXvals, ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, barXvals, ERNA
 #plot(ERNA.ht.mn$Height_MN, ERNA.gr.mn$Growth_MN, pch=19, col="black", cex=1.3,
 #     xlab="Mean plant height", ylab="Mean relative growth rate", cex.lab=1.2)
 
-plot(ERNA23.mn$AliveYesNo_MN, ERNA23.mn$FlwrYesNo_MN, col="black", pch=21, cex=1.5,
-     bg=ERNA23.mn$HexCode)
+plot(ERNA.mn$AliveYesNo23_MN, ERNA.mn$FlwrYesNo23_MN, col="black", pch=21, cex=1.5,
+     bg=ERNA.mn$HexCode)
 
 ## Plot early vs late growth -----------
 plot(ERNA.meds$GrowthRe_MD, ERNA.meds$GrowthReE_MD)
@@ -622,49 +624,49 @@ plot(ERNA.meds$GrowthSp_MD, ERNA.meds$GrowthSpE_MD)
 
 ## ERNA - ESTIMATE VARIATION WITHIN POPULATIONS ------------------------------------------------------
 ## Calculate the coefficient of variation 
-ERNA.cv <- ERNA.cl %>% group_by(Source) %>% summarise(Height_CV=cv(Length_cm_20220915, na.rm=TRUE),
-                                                      Growth_CV=cv(GrwthRate_Relative, na.rm=TRUE),
-                                                      DaysToFlwr_CV=cv(DaysToFlwr, na.rm=TRUE))
+#ERNA.cv <- ERNA.cl %>% group_by(Source) %>% summarise(Height_CV=cv(Length_cm_20220915, na.rm=TRUE),
+#                                                      Growth_CV=cv(GrwthRate_Relative, na.rm=TRUE),
+#                                                      DaysToFlwr_CV=cv(DaysToFlwr, na.rm=TRUE))
 #GrowthE_CV=cv(GrwthRateE_Relative, na.rm=TRUE))
-ERNA.cv$Sum_CV <- rowSums(ERNA.cv[2:5]) #Order by sum of cv
-ERNA.cv <- ERNA.cv[order(ERNA.cv$Sum_CV),]
-ERNA.cv <- left_join(ERNA.cv, ERNA.SdZn, by="Source")
+#ERNA.cv$Sum_CV <- rowSums(ERNA.cv[2:5]) #Order by sum of cv
+#ERNA.cv <- ERNA.cv[order(ERNA.cv$Sum_CV),]
+#ERNA.cv <- left_join(ERNA.cv, ERNA.SdZn, by="Source")
 ## ----------------------------
 
 
 ## Make a vertical stripchart showing the CVs for all traits for each population
-par(mfrow=c(1,2))
+#par(mfrow=c(1,2))
 
-ERNA.cvH <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$Height_CV))
-ERNA.cvH$Trait <- "Height_CV"
-ERNA.cvG <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$Growth_CV))
-ERNA.cvG$Trait <- "Growth_CV"
+#ERNA.cvH <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$Height_CV))
+#ERNA.cvH$Trait <- "Height_CV"
+#ERNA.cvG <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$Growth_CV))
+#ERNA.cvG$Trait <- "Growth_CV"
 #ERNA.cvGE <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$GrowthE_CV))
 #ERNA.cvGE$Trait <- "GrowthE_CV"
-ERNA.cvP <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$DaysToFlwr_CV))
-ERNA.cvP$Trait <- "DaysToFlwr_CV"
-ERNA.cvAll <- rbind(ERNA.cvH, ERNA.cvG, ERNA.cvP) #ERNA.cvGE, 
-colnames(ERNA.cvAll) <- c("Source","CV","Trait")
+#ERNA.cvP <- as.data.frame(cbind(ERNA.cv$Source, ERNA.cv$DaysToFlwr_CV))
+#ERNA.cvP$Trait <- "DaysToFlwr_CV"
+#ERNA.cvAll <- rbind(ERNA.cvH, ERNA.cvG, ERNA.cvP) #ERNA.cvGE, 
+#colnames(ERNA.cvAll) <- c("Source","CV","Trait")
 
-stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll, vertical=TRUE, pch=19, group.names=ERNA.cv$PopAbbrev, 
-           las=2, ylab="Coefficient of variation", cex.lab=1.4, cex=1.25)
-ERNA.Gcol <- ERNA.cvAll$Trait == "Growth_CV"
-stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll[ERNA.Gcol,], col="dodgerblue", vertical=TRUE, pch=19,cex=1.25, add=TRUE)
+#stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll, vertical=TRUE, pch=19, group.names=ERNA.cv$PopAbbrev, 
+#           las=2, ylab="Coefficient of variation", cex.lab=1.4, cex=1.25)
+#ERNA.Gcol <- ERNA.cvAll$Trait == "Growth_CV"
+#stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll[ERNA.Gcol,], col="dodgerblue", vertical=TRUE, pch=19,cex=1.25, add=TRUE)
 #ERNA.GEcol <- ERNA.cvAll$Trait == "GrowthE_CV"
 #stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll[ERNA.GEcol,], col="blueviolet", vertical=TRUE, pch=19,cex=1.25, add=TRUE)
-ERNA.Pcol <- ERNA.cvAll$Trait == "DaysToFlwr_CV"
-stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll[ERNA.Pcol,], col="bisque3", vertical=TRUE, pch=19,cex=1.25, add=TRUE)
+#ERNA.Pcol <- ERNA.cvAll$Trait == "DaysToFlwr_CV"
+#stripchart(as.numeric(CV) ~ Source, data=ERNA.cvAll[ERNA.Pcol,], col="bisque3", vertical=TRUE, pch=19,cex=1.25, add=TRUE)
 
 ## Make stacked barplot to visualize cv for each trait and population
-ERNA.cvT <- as.matrix(rbind(as.vector(ERNA.cv$Height_CV), as.vector(ERNA.cv$Growth_CV),
-                            as.vector(ERNA.cv$DaysToFlwr_CV)))#, as.vector(ERNA.cv$GrowthE_CV)
-colnames(ERNA.cvT) <- ERNA.cv$Source
+#ERNA.cvT <- as.matrix(rbind(as.vector(ERNA.cv$Height_CV), as.vector(ERNA.cv$Growth_CV),
+#                            as.vector(ERNA.cv$DaysToFlwr_CV)))#, as.vector(ERNA.cv$GrowthE_CV)
+#colnames(ERNA.cvT) <- ERNA.cv$Source
 
-barplot(ERNA.cvT, names=ERNA.cv$PopAbbrev, las=2, col=c("black","dodgerblue","bisque3"),
-        ylab="Coefficient of variation", cex.lab=1.3)
-plot.new()
-legend("center", c("Flowering phenology","Growth rate","Plant height"), 
-       col=c("bisque3","dodgerblue","black"), cex=1.7, pch=15, bty="n")
+#barplot(ERNA.cvT, names=ERNA.cv$PopAbbrev, las=2, col=c("black","dodgerblue","bisque3"),
+#        ylab="Coefficient of variation", cex.lab=1.3)
+#plot.new()
+#legend("center", c("Flowering phenology","Growth rate","Plant height"), 
+#       col=c("bisque3","dodgerblue","black"), cex=1.7, pch=15, bty="n")
 ## ------------------------------------------------------------------------------
 
 
@@ -717,9 +719,9 @@ plot(predictorEffects(ERNA.ht.bv.mod))
 
 
 ## Is negative binomial an appropriate model form?
-hist(ERNA23$DaysToFlwr)
-ERNA.df.bv.mod <- glmer.nb(DaysToFlwr ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
-                           + (1|Block), data=ERNA23)
+hist(ERNA$DaysToFlwr23)
+ERNA.df.bv.mod <- glmer.nb(DaysToFlwr23 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
+                           + (1|Block), data=ERNA)
 Anova(ERNA.df.bv.mod)
 summary(ERNA.df.bv.mod)
 plot(allEffects(ERNA.df.bv.mod))
@@ -734,53 +736,53 @@ plot(predictorEffects(ERNA.df.bv.mod))
 
 
 ## Visualize raw data relationships with bioclimate vars
-plot(ERNA.cl$Length_cm_20220915 ~ ERNA.cl$bio17) #Is there a curved relationship?
+plot(ERNA$Length_cm_20220915 ~ ERNA$bio17) #Is there a curved relationship?
 abline(v=ERNA.biovar$bio17[20], col="red")
-plot(ERNA.cl$Length_cm_20220915 ~ ERNA.cl$bio19)
+plot(ERNA$Length_cm_20220915 ~ ERNA$bio19)
 abline(v=ERNA.biovar$bio19[20], col="red")
-plot(ERNA.cl$Length_cm_20220915 ~ ERNA.cl$bio11)
+plot(ERNA$Length_cm_20220915 ~ ERNA$bio11)
 abline(v=ERNA.biovar$bio11[20], col="red")
-plot(ERNA23$DaysToFlwr ~ ERNA23$bio11)
+plot(ERNA$DaysToFlwr23 ~ ERNA$bio11)
 abline(v=ERNA.biovar$bio11[20], col="red")
 
 
 
 ## Calculate trait means
-ERNA.mn <- ERNA %>% group_by(Source) %>% 
-  dplyr::summarise(Height_MN=mean(Length_cm_20220915,na.rm=TRUE), Height_SE=calcSE(Length_cm_20220915),
-                   GrowthRe_MN=mean(GrwthRate_Relative,na.rm=TRUE), GrowthRe_SE=calcSE(GrwthRate_Relative),
-                   GrowthReE_MN=mean(GrwthRateE_Relative,na.rm=TRUE),GrowthReE_SE=calcSE(GrwthRateE_Relative))
-ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
+#ERNA.mn <- ERNA %>% group_by(Source) %>% 
+#  dplyr::summarise(Height_MN=mean(Length_cm_20220915,na.rm=TRUE), Height_SE=calcSE(Length_cm_20220915),
+#                   GrowthRe_MN=mean(GrwthRate_Relative,na.rm=TRUE), GrowthRe_SE=calcSE(GrwthRate_Relative),
+#                   GrowthReE_MN=mean(GrwthRateE_Relative,na.rm=TRUE),GrowthReE_SE=calcSE(GrwthRateE_Relative))
+#ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
 
 
 
 ## Plot trait means and sE and add model lines to predictors with model support
 ## Size
-Anova(ERNA.ht.bv.mod)
-eff.ht.bio11 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[2]) #Extract values for plotting model lines
-eff.ht.bio17 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[3])
-eff.ht.bio19 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[4])
+#Anova(ERNA.ht.bv.mod)
+#eff.ht.bio11 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[2]) #Extract values for plotting model lines
+#eff.ht.bio17 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[3])
+#eff.ht.bio19 <- as.data.frame(predictorEffects(ERNA.ht.bv.mod)[4])
 
-plot(as.vector(t(ERNA.mn[,19])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
-     cex.main=1.5, xlab=bv.names[2], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
-arrows(as.vector(t(ERNA.mn[,19])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,19])), 
-       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
-lines(eff.ht.bio11$bio11[,1], eff.ht.bio11$bio11[,2],lwd=1,col="black") #Model fit
-abline(v=ERNA.biovar$bio11[20], col="red")
+#plot(as.vector(t(ERNA.mn[,19])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
+#     cex.main=1.5, xlab=bv.names[2], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
+#arrows(as.vector(t(ERNA.mn[,19])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,19])), 
+#       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
+#lines(eff.ht.bio11$bio11[,1], eff.ht.bio11$bio11[,2],lwd=1,col="black") #Model fit
+#abline(v=ERNA.biovar$bio11[20], col="red")
 
-plot(as.vector(t(ERNA.mn[,25])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
-     cex.main=1.5, xlab=bv.names[3], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
-arrows(as.vector(t(ERNA.mn[,25])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,25])), 
-       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
-lines(eff.ht.bio17$bio17[,1], eff.ht.bio17$bio17[,2],lwd=1,col="black") #Model fit
-abline(v=ERNA.biovar$bio17[20], col="red")
+#plot(as.vector(t(ERNA.mn[,25])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
+#     cex.main=1.5, xlab=bv.names[3], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
+#arrows(as.vector(t(ERNA.mn[,25])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,25])), 
+#       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
+#lines(eff.ht.bio17$bio17[,1], eff.ht.bio17$bio17[,2],lwd=1,col="black") #Model fit
+#abline(v=ERNA.biovar$bio17[20], col="red")
 
-plot(as.vector(t(ERNA.mn[,27])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
-     cex.main=1.5, xlab=bv.names[4], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
-arrows(as.vector(t(ERNA.mn[,27])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,27])), 
-       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
-lines(eff.ht.bio19$bio19[,1], eff.ht.bio19$bio19[,2],lwd=1,col="black") #Model fit
-abline(v=ERNA.biovar$bio19[20], col="red")
+#plot(as.vector(t(ERNA.mn[,27])), ERNA.mn$Height_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.5, main=NA, 
+#     cex.main=1.5, xlab=bv.names[4], ylab="Height (cm)", cex.lab=1.5, cex.axis=1.1, ylim=c(25,60))
+#arrows(as.vector(t(ERNA.mn[,27])), ERNA.mn$Height_MN-ERNA.mn$Height_SE, as.vector(t(ERNA.mn[,27])), 
+#       ERNA.mn$Height_MN+ERNA.mn$Height_SE, angle=90, col="grey", code=3, length=0, lwd=1.6) #Error bars
+#lines(eff.ht.bio19$bio19[,1], eff.ht.bio19$bio19[,2],lwd=1,col="black") #Model fit
+#abline(v=ERNA.biovar$bio19[20], col="red")
 
 
 
