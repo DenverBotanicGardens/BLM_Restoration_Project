@@ -392,7 +392,6 @@ SurvProp_Stats_C <- dats_stats %>%
             Q3     = quantile(Surv_Prop_23_26, 0.75, na.rm = TRUE),
             IQR    = IQR(Surv_Prop_23_26, na.rm = TRUE))
 
-
 dats_stats %>%
   mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
   group_by(SeedMix, Site) %>%
@@ -406,6 +405,20 @@ dats_stats %>%
   scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
   scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
   labs(x = "Seed Mix Type", y = "Proportion of Plants Survived 2023 to 2026", color = "Seed Mix Type")
+
+dats %>%
+  group_by(Contents, SiteYear, SeedMix) %>%
+  summarise(sumPlants = sum(ARFR.Count, na.rm = TRUE)) %>%
+  ggplot(aes(x = Contents, y = sumPlants, fill = SeedMix)) +
+  geom_hline(yintercept = 0, color = "grey20") +
+  geom_col() + 
+  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
+  facet_wrap(~SiteYear, nrow = 2, ncol = 4) +
+  theme_bw() +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
+  guides(x = guide_axis(angle = 90)) +
+  labs(x = "Seed Mix", y = "Total Plants", fill = "Seed Mix Type")
+
 
 
 ## Survival from each annual transition, 23-24, 24-25, 25-26
