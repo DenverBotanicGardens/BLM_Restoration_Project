@@ -3,7 +3,6 @@
 ## BLM Restoration project at Denver Botanic Gardens
 ## Analyze data from Canyon City genetic diversity experiment   
 
-
 ## Edited by Mikaely Evans
 ## Beginning November 2026
 
@@ -372,7 +371,8 @@ dats_stats %>%
   ggplot(aes(x = Contents, y = Surv_Prop_23_26, color = SeedMix)) +
   geom_hline(yintercept = 0, color = "grey20") +
   stat_summary(fun = mean, geom = "point", size = 3) +
-  stat_summary(fun.data = mean_sdl, fun.args = list(mult = 1), geom = "errorbar", width = 0.2) +
+  stat_summary(fun = median, geom = "point", size = 3, shape = "square") +
+  stat_summary(fun.data = median_hilow, fun.args = list(conf.int = 0.5), geom = "errorbar", width = 0.2) +
   guides(x = guide_axis(angle = 90)) +
   facet_wrap(~Site) +
   theme_bw() +
@@ -380,7 +380,18 @@ dats_stats %>%
         panel.grid.minor = element_blank(),
         axis.text.x = element_text(size = 8)) +
   scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
+  scale_x_discrete(labels = c("mix_c1" = "mix_r1", "mix_c2" = "mix_r2", "mix_c3" = "mix_r3", "mix_c4" = "mix_r4", "mix_c5" = "mix_r5")) +
   labs(x = "Seed Mix", y = "Proportion of Plants Survived 2023 to 2026", color = "Seed Mix Type")
+
+SurvProp_Stats_C <- dats_stats %>%
+  mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
+  group_by(Contents, Site) %>%
+  summarise(mean   = mean(Surv_Prop_23_26, na.rm = TRUE),
+            median = median(Surv_Prop_23_26, na.rm = TRUE),
+            Q1     = quantile(Surv_Prop_23_26, 0.25, na.rm = TRUE),
+            Q3     = quantile(Surv_Prop_23_26, 0.75, na.rm = TRUE),
+            IQR    = IQR(Surv_Prop_23_26, na.rm = TRUE))
+
 
 dats_stats %>%
   mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
@@ -692,12 +703,12 @@ dats %>%
   labs(x = "Seed Mixes", y = "Non-Reproductive Plot Cover", fill = "Seed Mixes")
 
 repro_long <- dats %>%
-  drop_na(ARFR.Reproductive.Percent.Cover) %>%
   filter(year %in% c(2025, 2026)) %>%
-  mutate(totalNoRepCov = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover,
+  mutate(totalRepCov = ifelse(is.na(ARFR.Reproductive.Percent.Cover), 0, ARFR.Reproductive.Percent.Cover),
+         totalNoRepCov = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover,
          totalNoCov = 100 - ARFR.Percent.Cover) %>%
   group_by(SeedMix, SiteYear) %>%
-  summarise(meanRepCov = mean(ARFR.Reproductive.Percent.Cover, na.rm = TRUE),
+  summarise(meanRepCov = mean(totalRepCov, na.rm = TRUE),
             meanNoRepCov = mean(totalNoRepCov, na.rm = TRUE),
             meanNoCov = mean(totalNoCov, na.rm = TRUE),
             .groups = "drop") %>%
@@ -707,12 +718,13 @@ repro_long <- dats %>%
   mutate(Cover = fct_relevel(Cover, "meanRepCov", "meanNoRepCov", "meanNoCov"))
 
 repro_long_C <- dats %>%
-  drop_na(ARFR.Reproductive.Percent.Cover) %>%
   filter(year %in% c(2025, 2026)) %>%
-  mutate(totalNoRepCov = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover,
-         totalNoCov = 100 - ARFR.Percent.Cover) %>%
+  mutate(totalRepCov = ifelse(is.na(ARFR.Reproductive.Percent.Cover), 0, ARFR.Reproductive.Percent.Cover),
+         totalNoRepCov = ARFR.Percent.Cover - totalRepCov,
+         totalNoCov = 100 - ARFR.Percent.Cover,
+         total = totalRepCov + totalNoRepCov + totalNoCov) %>%
   group_by(Contents, SiteYear) %>%
-  summarise(meanRepCov = mean(ARFR.Reproductive.Percent.Cover, na.rm = TRUE),
+  summarise(meanRepCov = mean(totalRepCov, na.rm = TRUE),
             meanNoRepCov = mean(totalNoRepCov, na.rm = TRUE),
             meanNoCov = mean(totalNoCov, na.rm = TRUE),
             .groups = "drop") %>%
@@ -737,6 +749,7 @@ repro_long_C %>%
   ggplot(aes(x = Contents, y = Cover_Percent, fill = Cover)) +
   geom_col() +
   scale_fill_manual(values = c("cornflowerblue", "cornsilk", "cornsilk4"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
+  scale_x_discrete(labels = c("mix_c1" = "mix_r1", "mix_c2" = "mix_r2", "mix_c3" = "mix_r3", "mix_c4" = "mix_r4", "mix_c5" = "mix_r5")) +
   facet_wrap(~ SiteYear) +
   theme_bw() +
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
