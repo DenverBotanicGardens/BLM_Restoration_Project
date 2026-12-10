@@ -13,6 +13,8 @@ library(dplyr)
 library(stringr)
 library(tidyr)
 library(lme4)
+library(car)
+library(effects)
 
 calcSE <- function(x){sd(x, na.rm=TRUE)/sqrt(length(x))}
 ## -----------------------------------------------------------------------------
@@ -698,34 +700,42 @@ ERNA.pc1 <- ERNA.pcaBiovar$rotation[,1][order(abs(ERNA.pcaBiovar$rotation[,1]))]
 ERNA.pc2 <- ERNA.pcaBiovar$rotation[,2][order(abs(ERNA.pcaBiovar$rotation[,2]))]
 
 
+## ** Look at Common Garden site, when are wettest/ driest/ coldest months... ** 
+
 ## Models
 ## Use 'top' biovars as determined by PCA
 ## The following bioclim vars selected due to high loadings in orthogonal directions along PC1 and PC2 
-##BIO17 (or 14), BIO11 (or 1), BIO19 (or 16 or 13), BIO7 (or 8 or 4)
+##BIO17 (or 14 precip driest month), BIO11 (or 1 annual mean temp), 
+##BIO19 (or 16 precip wettest quarter or 13 precip wettest month), BIO7 (or 8 mean temp wettest quarter or 4 temp seasonality)
 
 bv.names <- c("Temperature Annual Range (BIO7)",
-              "Mean Temp. Coldest Quarter (Deg. C)","Precipitation Driest Quarter (BIO17)",
+              "Mean Temp. Coldest Quarter (BIO11)","Precipitation Driest Quarter (BIO17)",
               "Precipitation Coldest Quarter (BIO19)")
 
-ERNA.ht.bv.mod <- lmer(Length_cm_20220915 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19) 
-                       + (1|Block), data=ERNA22.cl)
-summary(ERNA.ht.bv.mod)
-Anova(ERNA.ht.bv.mod)
-plot(allEffects(ERNA.ht.bv.mod))
-plot(predictorEffects(ERNA.ht.bv.mod))
+ERNA.ht22.bv.mod <- lmer(Length_cm_20220915 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19) 
+                       + (1|Block), data=ERNA)
+summary(ERNA.ht22.bv.mod)
+#Anova(ERNA.ht22.bv.mod)
+plot(allEffects(ERNA.ht22.bv.mod))
+plot(predictorEffects(ERNA.ht22.bv.mod))
 
 
 #Select model form for growth **
 
 
-## Is negative binomial an appropriate model form?
+## Is negative binomial an appropriate model form for phenology?
 hist(ERNA$DaysToFlwr23)
-ERNA.df.bv.mod <- glmer.nb(DaysToFlwr23 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
+ERNA.df23.bv.mod <- glmer.nb(DaysToFlwr23 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
                            + (1|Block), data=ERNA)
-Anova(ERNA.df.bv.mod)
-summary(ERNA.df.bv.mod)
-plot(allEffects(ERNA.df.bv.mod))
-plot(predictorEffects(ERNA.df.bv.mod))
+
+ERNA.df24.bv.mod <- glmer.nb(DaysToFlwr24 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
+                             + (1|Block), data=ERNA)
+#Anova(ERNA.df23.bv.mod)
+summary(ERNA.df23.bv.mod)
+summary(ERNA.df24.bv.mod)
+plot(allEffects(ERNA.df23.bv.mod))
+plot(predictorEffects(ERNA.df23.bv.mod))
+plot(predictorEffects(ERNA.df24.bv.mod))
 
 
 ## Add survival model **
@@ -742,8 +752,8 @@ plot(ERNA$Length_cm_20220915 ~ ERNA$bio19)
 abline(v=ERNA.biovar$bio19[20], col="red")
 plot(ERNA$Length_cm_20220915 ~ ERNA$bio11)
 abline(v=ERNA.biovar$bio11[20], col="red")
-plot(ERNA$DaysToFlwr23 ~ ERNA$bio11)
-abline(v=ERNA.biovar$bio11[20], col="red")
+#plot(ERNA$DaysToFlwr23 ~ ERNA$bio11)
+#abline(v=ERNA.biovar$bio11[20], col="red")
 
 
 
@@ -788,18 +798,35 @@ abline(v=ERNA.biovar$bio11[20], col="red")
 
 
 ## Phenology
-Anova(ERNA.df.bv.mod)
-eff.df.bio11 <- as.data.frame(predictorEffects(ERNA.df.bv.mod)[2]) #Extract values for plotting model lines
+#Anova(ERNA.df324.bv.mod)
+eff.df23.bio11 <- as.data.frame(predictorEffects(ERNA.df23.bv.mod)[2]) #Extract values for plotting model lines
+eff.df24.bio11 <- as.data.frame(predictorEffects(ERNA.df24.bv.mod)[2]) #Extract values for plotting model lines
+eff.df24.bio19 <- as.data.frame(predictorEffects(ERNA.df24.bv.mod)[4]) #Extract values for plotting model lines
+
 
 png("20250116_ERNAphenoVSclim.png", width=550, height=550, res=300, pointsize=6)
-plot(as.vector(t(ERNA23.mn[,20])), ERNA23.mn$DaysToFlwr_MN, bg=ERNA23.mn$HexCode, pch=21, col="black", cex=1.2, main=NA, 
+plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr23_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2023, 
      cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
 #xlab="Mean Temp. Coldest Quarter (Deg. C)")
-arrows(as.vector(t(ERNA23.mn[,20])), ERNA23.mn$DaysToFlwr_MN-ERNA23.mn$DaysToFlwr_SE, as.vector(t(ERNA23.mn[,20])), 
-       ERNA23.mn$DaysToFlwr_MN+ERNA23.mn$DaysToFlwr_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
-lines(eff.df.bio11$bio11[,1], eff.df.bio11$bio11[,2],lwd=0.9,col="black") #Model fit
+arrows(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr23_MN-ERNA.mn$DaysToFlwr23_SE, as.vector(t(ERNA.mn$bio11)), 
+       ERNA.mn$DaysToFlwr23_MN+ERNA.mn$DaysToFlwr23_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
+lines(eff.df23.bio11$bio11[,1], eff.df23.bio11$bio11[,2],lwd=0.9,col="black") #Model fit
 #abline(v=ERNA.biovar$bio11[20], col="red")
 dev.off()
+
+plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr24_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2024, 
+     cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
+#xlab="Mean Temp. Coldest Quarter (Deg. C)")
+arrows(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE, as.vector(t(ERNA.mn$bio11)), 
+       ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
+lines(eff.df24.bio11$bio11[,1], eff.df24.bio11$bio11[,2],lwd=0.9,col="black") #Model fit
+
+plot(as.vector(t(ERNA.mn$bio19)), ERNA.mn$DaysToFlwr24_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2024, 
+     cex.main=1.5, xlab=bv.names[4], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
+arrows(as.vector(t(ERNA.mn$bio19)), ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE, as.vector(t(ERNA.mn$bio19)), 
+       ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
+lines(eff.df24.bio19$bio19[,1], eff.df24.bio19$bio19[,2],lwd=0.9,col="black") #Model fit
+
 
 ## Blank plot
 plot.new()

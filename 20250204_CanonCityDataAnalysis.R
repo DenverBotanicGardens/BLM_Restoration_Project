@@ -84,6 +84,8 @@ dats <- dats[dats$Treatment != "pilot",]
 #Repro % cover should not be more than total % cover, but they can be equal 
 #other checks..?
 
+## Look at outliers. Counts that change (increase or maybe decrease) dramatically year to year, etc. 
+
 
 
 
