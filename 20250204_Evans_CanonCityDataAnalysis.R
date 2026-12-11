@@ -385,6 +385,15 @@ dats_stats %>%
   scale_x_discrete(labels = c("mix_c1" = "mix_r1", "mix_c2" = "mix_r2", "mix_c3" = "mix_r3", "mix_c4" = "mix_r4", "mix_c5" = "mix_r5")) +
   labs(x = "Seed Mix", y = "Proportion of Plants Survived 2023 to 2026", color = "Seed Mix Type")
 
+SurvProp_Stats <- dats_stats %>%
+  mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
+  group_by(SeedMix, Site) %>%
+  summarise(mean = mean(Surv_Prop_23_26, na.rm = TRUE),
+            median = median(Surv_Prop_23_26, na.rm = TRUE),
+            Q1 = quantile(Surv_Prop_23_26, 0.25, na.rm = TRUE),
+            Q3 = quantile(Surv_Prop_23_26, 0.75, na.rm = TRUE),
+            IQR = IQR(Surv_Prop_23_26, na.rm = TRUE))
+
 SurvProp_Stats_C <- dats_stats %>%
   mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
   group_by(Contents, Site) %>%
@@ -398,13 +407,15 @@ dats_stats %>%
   mutate(Surv_Prop_23_26 = ARFR.Count_2026/ARFR.Count_2023) %>%
   group_by(SeedMix, Site) %>%
   ggplot(aes(x = SeedMix, y = Surv_Prop_23_26, color = SeedMix)) +
-  stat_summary(fun = mean, geom = "point", size = 3) +
-  stat_summary(fun = median, geom = "point", size = 3, shape = "square") +
-  stat_summary(fun.min = function(x) quantile(x, 0.25), fun.max = function(x) quantile(x, 0.75), geom = "errorbar", width = 0.2) +
+  geom_hline(yintercept = 0, color = "grey20") +
+  stat_summary(aes(shape = "Mean"), fun = mean, geom = "point", size = 3) +
+  stat_summary(aes(shape = "Median"), fun = median, geom = "point", size = 3) +
+  stat_summary(fun.min = function(x) quantile(x, 0.25), fun.max = function(x) quantile(x, 0.75), geom = "errorbar", width = 0.2, show.legend = c(shape = TRUE, color = FALSE)) +
   facet_wrap(~Site) +
   theme_bw() +
   theme(panel.grid.major = element_blank(),
         panel.grid.minor = element_blank()) +
+  scale_shape_manual(name = "Statistic", values = c("Mean" = 17, "Median" = 15)) +
   scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
   scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
   labs(x = "Seed Mix Type", y = "Proportion of Plants Survived 2023 to 2026", color = "Seed Mix Type")
