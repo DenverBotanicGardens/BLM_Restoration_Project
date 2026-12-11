@@ -318,25 +318,25 @@ str(ERNA.meds$SdZnOrderNum)
 ERNA.meds <- ERNA.meds[order(ERNA.meds$SdZnOrderNum),] #Order by seed zone
 
 
-par(mfrow=c(4,2))
+par(mfrow=c(1,3))
 
 ## Size 2022
 boxplot(Length_cm_20220915 ~ ERNA.sdznByMed, data=ERNA,
-        xlab=NA, ylab="Height (cm) in 2022", cex.lab=1.25,
-        cex.axis=0.99, names=ERNA.meds$PopAbbrev, las=2,
-        main="FINAL SIZE 2022", cex.main=1.1, col=ERNA.meds$HexCode)
+        xlab=NA, ylab="Height (cm)", cex.lab=1.4, ylim=c(5,155),
+        cex.axis=1.1, names=ERNA.meds$PopAbbrev, las=2,
+        main="FINAL SIZE 2022", cex.main=1.4, col=ERNA.meds$HexCode)
 
 ## Size 2024
 boxplot(Length_20241010 ~ ERNA.sdznByMed, data=ERNA,
-        xlab=NA, ylab="Height (cm) in 2024", cex.lab=1.25,
-        cex.axis=0.99, names=ERNA.meds$PopAbbrev, las=2,
-        main="FINAL SIZE 2024", cex.main=1.1, col=ERNA.meds$HexCode)
+        xlab=NA, ylab="Height (cm)", cex.lab=1.4, ylim=c(5,155),
+        cex.axis=1.1, names=ERNA.meds$PopAbbrev, las=2,
+        main="FINAL SIZE 2024", cex.main=1.4, col=ERNA.meds$HexCode)
 
 ## Size 2026
 boxplot(Length_20260924 ~ ERNA.sdznByMed, data=ERNA,
-        xlab=NA, ylab="Height (cm) in 2026", cex.lab=1.25,
-        cex.axis=0.99, names=ERNA.meds$PopAbbrev, las=2,
-        main="FINAL SIZE 2026", cex.main=1.1, col=ERNA.meds$HexCode)
+        xlab=NA, ylab="Height (cm)", cex.lab=1.4, ylim=c(5,155),
+        cex.axis=1.1, names=ERNA.meds$PopAbbrev, las=2,
+        main="FINAL SIZE 2026", cex.main=1.4, col=ERNA.meds$HexCode)
 
 ## ** Combine sizes into 1 plot with grouped bars? **
 
@@ -395,30 +395,30 @@ boxplot(DaysToFlwr24 ~ ERNA.sdznByMed, data=ERNA, las=2,
 
 ## Repro BM 
 ## ** Think about for repro, if didn't flower, should repro bm be zero or NA? ** 
-boxplot(ReproBiomass_g ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Reproductive biomass (g) in 2023", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="REPRODUCTIVE OUTPUT 2023")
+#boxplot(ReproBiomass_g ~ ERNA.sdznByMed, data=ERNA, las=2,
+#        xlab=NA, ylab="Reproductive biomass (g) in 2023", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
+#        cex.main=1.1, col=ERNA.meds$HexCode, main="REPRODUCTIVE OUTPUT 2023")
 
-boxplot(ReproBiomass2024_g ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Reproductive biomass (g) in 2024", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="REPRODUCTIVE OUTPUT 2024")
+#boxplot(ReproBiomass2024_g ~ ERNA.sdznByMed, data=ERNA, las=2,
+#        xlab=NA, ylab="Reproductive biomass (g) in 2024", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
+#        cex.main=1.1, col=ERNA.meds$HexCode, main="REPRODUCTIVE OUTPUT 2024")
 
 
 ## SLA 2023
 boxplot(SLA2023_mm2permg ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Specific leaf area (mm2/mg)", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="SPECIFIC LEAF AREA 2023", ylim=c(2,12))
+        xlab=NA, ylab="Specific leaf area (mm2/mg)", cex.lab=1.4, cex.axis=1.1, names=ERNA.meds$PopAbbrev,
+        cex.main=1.4, col=ERNA.meds$HexCode, main="SPECIFIC LEAF AREA 2023", ylim=c(2,12))
 
 boxplot(LeafArea_cm2 ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Leaf area (cm2)", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="LEAF AREA 2023")
+        xlab=NA, ylab="Leaf area (cm2)", cex.lab=1.4, cex.axis=1.1, names=ERNA.meds$PopAbbrev,
+        cex.main=1.4, col=ERNA.meds$HexCode, main="LEAF AREA 2023")
 
 
 ## Blank plot for legend
 plot.new()
 par(mfrow=c(1,1))
 legend("center", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), col="black",
-       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.65, pch=21)
+       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.7, pch=21)
 ## -------------------------
 ## -------------------------
 
@@ -437,7 +437,9 @@ ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_MN=mean(A
                                                           FlwrYesNo23_MN=mean(FlwrYesNo23,na.rm=TRUE), FlwrYesNo23_SE=calcSE(FlwrYesNo23),
                                                           FlwrYesNo24_MN=mean(FlwrYesNo24,na.rm=TRUE), FlwrYesNo24_SE=calcSE(FlwrYesNo24),
                                                           FlwrYesNo25_MN=mean(FlwrYesNo25,na.rm=TRUE), FlwrYesNo25_SE=calcSE(FlwrYesNo25),
-                                                          FlwrYesNo26_MN=mean(FlwrYesNo26,na.rm=TRUE), FlwrYesNo26_SE=calcSE(FlwrYesNo26),) #Or could try sum and/or NUM=n()
+                                                          FlwrYesNo26_MN=mean(FlwrYesNo26,na.rm=TRUE), FlwrYesNo26_SE=calcSE(FlwrYesNo26),
+                                                          ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
+                                                          ReproBM23_SE=calcSE(ReproBiomass_g), ReproBM24_SE=calcSE(ReproBiomass2024_g)) 
 
 ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
 ERNA.mn <- ERNA.mn[order(ERNA.mn$SdZnOrder),]
@@ -516,6 +518,27 @@ plot(c(1:20), ERNA.mn$DaysToFlwr24_MN, col="black", pch=21, cex=1.5, ylab="Days 
      ylim=c(170,252), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024")
 arrows(c(1:20), ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, c(1:20), ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE,
        angle=90, length=0, col="grey")
+
+
+
+
+## Reproduction
+par(mfrow=c(1,2))
+## ** add margin option to decrease white space **
+## ** and add pop labels, maybe remove 'Population'? ** names=ERNA.mn$PopAbbrev, las=2
+plot(c(1:20), ERNA.mn$ReproBM23_MN, col="black", pch=21, cex=2.2, ylab="Reproductive biomass (g)",xlab="Population",
+     ylim=c(0,62), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023", cex.main=1.5)
+arrows(c(1:20), ERNA.mn$ReproBM23_MN+ERNA.mn$ReproBM23_SE, c(1:20), ERNA.mn$ReproBM23_MN-ERNA.mn$ReproBM23_SE,
+       angle=90, length=0, col="grey")
+
+plot(c(1:20), ERNA.mn$ReproBM24_MN, col="black", pch=21, cex=2.2, ylab="Reproductive biomass (g)",xlab="Population",
+     ylim=c(0,62), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024", cex.main=1.5)
+arrows(c(1:20), ERNA.mn$ReproBM24_MN+ERNA.mn$ReproBM24_SE, c(1:20), ERNA.mn$ReproBM24_MN-ERNA.mn$ReproBM24_SE,
+       angle=90, length=0, col="grey")
+
+legend("topright", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), col="black",
+       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.3, pch=21)
+
 
 
 
