@@ -724,27 +724,27 @@ View(Yearly_Growth)
 
 ## Proportion repro (repro cover divided by total cover)
 # 2025 and 2026 (2024 is a little messy so first did without)
-dats %>%
-  drop_na(ARFR.Reproductive.Percent.Cover) %>%
-  filter(year %in% c(2025,2026)) %>%
-  mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover) %>%
-  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
-  geom_boxplot() +
-  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
-  facet_wrap(~ SiteYear) +
-  theme(axis.text.x = element_blank()) +
-  labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", fill = "Seed Mixes")
+# dats %>%
+#   drop_na(ARFR.Reproductive.Percent.Cover) %>%
+#   filter(year %in% c(2025,2026)) %>%
+#   mutate(PropRep = ARFR.Reproductive.Percent.Cover/ARFR.Percent.Cover) %>%
+#   ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+#   geom_boxplot() +
+#   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+#   facet_wrap(~ SiteYear) +
+#   theme(axis.text.x = element_blank()) +
+#   labs(x = "Seed Mixes", y = "Proportion of Reproductive Plot Cover", fill = "Seed Mixes")
 
-dats %>%
-  drop_na(ARFR.Reproductive.Percent.Cover) %>%
-  filter(year %in% c(2025,2026)) %>%
-  mutate(PropRep = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover) %>%
-  ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
-  geom_boxplot() +
-  scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
-  facet_wrap(~ SiteYear) +
-  theme(axis.text.x = element_blank()) +
-  labs(x = "Seed Mixes", y = "Non-Reproductive Plot Cover", fill = "Seed Mixes")
+# dats %>%
+#   drop_na(ARFR.Reproductive.Percent.Cover) %>%
+#   filter(year %in% c(2025,2026)) %>%
+#   mutate(PropRep = ARFR.Percent.Cover - ARFR.Reproductive.Percent.Cover) %>%
+#   ggplot(aes(x = Contents, y = PropRep, fill = SeedMix)) +
+#   geom_boxplot() +
+#   scale_fill_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad Mixes", "Mix_C" = "Close Mixes", "Single" = "No Mix")) +
+#   facet_wrap(~ SiteYear) +
+#   theme(axis.text.x = element_blank()) +
+#   labs(x = "Seed Mixes", y = "Non-Reproductive Plot Cover", fill = "Seed Mixes")
 
 repro_long <- dats %>%
   filter(year %in% c(2025, 2026)) %>%
@@ -781,10 +781,10 @@ repro_long %>%
   group_by(SeedMix) %>%
   ggplot(aes(x = SeedMix, y = Cover_Percent, fill = Cover)) +
   geom_col() +
-  scale_fill_manual(values = c("cornflowerblue", "cornsilk", "cornsilk4"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
+  scale_fill_manual(values = c("#F0E442", "#009E73", "#8C510A"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
   facet_wrap(~ SiteYear) +
   theme_bw() +
-  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
+  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_R" = "Regional", "Single" = "No Mix")) +
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
   labs(x = "Seed Mixe Type", y = "Plot Cover Percentage", fill = "Cover Type")
 
@@ -792,8 +792,7 @@ repro_long_C %>%
   group_by(Contents) %>%
   ggplot(aes(x = Contents, y = Cover_Percent, fill = Cover)) +
   geom_col() +
-  scale_fill_manual(values = c("cornflowerblue", "cornsilk", "cornsilk4"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
-  scale_x_discrete(labels = c("mix_c1" = "mix_r1", "mix_c2" = "mix_r2", "mix_c3" = "mix_r3", "mix_c4" = "mix_r4", "mix_c5" = "mix_r5")) +
+  scale_fill_manual(values = c("#F0E442", "#009E73", "#8C510A"), labels = c("meanRepCov" = "Reproductive", "meanNoRepCov" = "Non-Reproductive", "meanNoCov" = "No Cover")) +
   facet_wrap(~ SiteYear) +
   theme_bw() +
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
@@ -802,14 +801,12 @@ repro_long_C %>%
 
 Yearly_Reproductive <- dats_stats %>%
   group_by(SeedMix, Site) %>%
-  summarise(meanRepro23 = mean(ARFR.Reproductive.Percent.Cover_2023, na.rm = TRUE),
-            sdRepro23 = sd(ARFR.Reproductive.Percent.Cover_2023, na.rm = TRUE),
-            meanRepro24 = mean(ARFR.Reproductive.Percent.Cover_2024, na.rm = TRUE),
-            sdRepro24 = sd(ARFR.Reproductive.Percent.Cover_2024, na.rm = TRUE),
-            meanRepro25 = mean(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
-            sdRepro25 = sd(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
+  summarise(meanRepro25 = mean(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
+            medianRepro25 = median(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),
+            IQRRepro25 = IQR(ARFR.Reproductive.Percent.Cover_2025, na.rm = TRUE),,
             meanRepro26 = mean(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE),
-            sdRepro26 = sd(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE))
+            medianRepro26 = median(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE),
+            IQRRepro26 = IQR(ARFR.Reproductive.Percent.Cover_2026, na.rm = TRUE))
 
 View(Yearly_Reproductive)
 
@@ -903,11 +900,11 @@ dats %>%
   ggplot(aes(x = SeedMix, y = RelSize, color = SeedMix)) +
   stat_summary(fun = mean, geom = "point", size = 3) +
   stat_summary(fun.data = mean_sdl, fun.args = list(mult = 1), geom = "errorbar", width = 0.2) +
-  scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
+  scale_color_manual(values = c("grey40", "grey80", "plum4"), labels = c("Mix_B" = "Broad", "Mix_R" = "Regional", "Single" = "No Mix")) +
   facet_wrap(~SiteYear) +
   guides(x = guide_axis(angle = 45)) +
   theme_bw() +
-  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_C" = "Regional", "Single" = "No Mix")) +
+  scale_x_discrete(labels = c("Mix_B" = "Broad", "Mix_R" = "Regional", "Single" = "No Mix")) +
   theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
   labs(y = "Relative Size (cm²)", x = "Seed Mixes", color = "Seed Mix Types")
 
