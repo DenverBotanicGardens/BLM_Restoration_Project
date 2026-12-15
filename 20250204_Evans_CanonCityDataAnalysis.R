@@ -2321,7 +2321,7 @@ xAx <- c(rep(1,length(eRepro_c1Dev)), rep(2,length(eRepro_c2Dev)), rep(3,length(
 
 eReproDevsForPlot <- as.data.frame(cbind(eReproDevs, xAx))
 
-plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-60,60),
+plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-45,45),
      cex=0.9, ylab="Deviation from expected\nreproductive cover (% cover)", col="grey45",
      xlab="Regional Mix")
 abline(h=0)
@@ -2594,6 +2594,16 @@ points(eMnCombDevsForPlot$xAx, eMnCombDevsForPlot$eMnCombDevs, pch=16,
 
 ## Mikaely Evans Observed vs. Expected Analysis
 
+dats25.PC <- dats25 %>%
+  filter(Site == "PC")
+dats25.EP <- dats25 %>%
+  filter(Site == "EP")
+dats26.PC <- dats26 %>%
+  filter(Site == "PC")
+dats26.EP <- dats26 %>%
+  filter(Site == "EP")
+
+
 ## ARFR.Count
 CovrAvgs25.PC <- dats25 %>%
   filter(Site == "PC") %>%
@@ -2607,21 +2617,21 @@ CovrAvgs25.PC$MixCol[grepl("mix_b", CovrAvgs.PC$Contents)] = "grey30"
 
 CovrAvgs25.PC
 
-eCovr_r1 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs.PC$Contents=="single_6"] + 
-               CovrAvgs25.PC$Covr_MN[CovrAvgs.PC$Contents=="single_3"] +
-               CovrAvgs25.PC$Covr_MN[CovrAvgs.PC$Contents=="single_2"])/3
-eCovr_r2 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs.PC$Contents=="single_4"] + 
-               CovrAvgs25.PC$Covr_MN[CovrAvgs.PC$Contents=="single_1"] +
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_2"])/3
-eCovr_r3 <- (CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_5"] + 
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_1"] +
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_3"])/3
-eCovr_r4 <- (CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_2"] + 
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_1"] +
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_3"])/3
-eCovr_r5 <- (CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_6"] + 
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_1"] +
-               CovrAvgs.PC$Covr_MN[CovrAvgs.PC$Contents=="single_2"])/3
+eCovr_r1 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_6"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
+eCovr_r2 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_4"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
+eCovr_r3 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_5"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"])/3
+eCovr_r4 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"])/3
+eCovr_r5 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_6"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
 
 CovrByPlot.PC <- dats25 %>% filter(Site == "PC") %>% group_by(Contents, Plot.Number) %>% 
   dplyr::summarise(Covr=mean(ARFR.Percent.Cover,na.rm=TRUE))
@@ -2641,7 +2651,7 @@ xAx <- c(rep(1,length(eCovr_r1Dev)), rep(2,length(eCovr_r2Dev)), rep(3,length(eC
 
 eCovrDevsForPlot <- as.data.frame(cbind(eCovrDevs, xAx))
 
-plot(eCovrDevsForPlot$xAx, eCovrDevsForPlot$eCovrDevs, pch=16, ylim=c(-60,60),
+plot(eCovrDevsForPlot$xAx, eCovrDevsForPlot$eCovrDevs, pch=16, ylim=c(-45,45),
      cex=0.9, ylab="Deviation from expected\nvegetative cover (% cover)", col="grey45",
      xlab="Regional Mix") 
 abline(h=0)
@@ -2668,42 +2678,42 @@ points(eMnCovrDevsForPlot$xAx, eMnCovrDevsForPlot$eMnCovrDevs, pch=16,
 
 
 ## Site 2 (Eco Park)
-CovrAvgs.EP <- dats2406.EP %>% group_by(Contents) %>% 
+CovrAvgs25.EP <- dats25 %>% filter(Site == "EP") %>% group_by(Contents) %>% 
   dplyr::summarise(Covr_MD=median(ARFR.Percent.Cover,na.rm=TRUE),
                    Covr_MN=mean(ARFR.Percent.Cover,na.rm=TRUE),
                    Covr_SE=calcSE(ARFR.Percent.Cover))
 
-eCovr_c1.EP <- (CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_6"] + 
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_3"] +
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_2"])/3
-eCovr_c2.EP <- (CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_4"] + 
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_1"] +
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_2"])/3
-eCovr_c3.EP <- (CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_5"] + 
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_1"] +
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_3"])/3
-eCovr_c4.EP <- (CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_2"] + 
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_1"] +
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_3"])/3
-eCovr_c5.EP <- (CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_6"] + 
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_1"] +
-                  CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="single_2"])/3
+eCovr_r1.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_6"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
+eCovr_r2.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_4"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
+eCovr_r3.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_5"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"])/3
+eCovr_r4.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"])/3
+eCovr_r5.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_6"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
 
-CovrByPlot.EP <- dats2406.EP %>% group_by(Contents, Plot.Number) %>% 
+CovrByPlot.EP <- dats25 %>% filter(Site == "EP") %>% group_by(Contents, Plot.Number) %>% 
   dplyr::summarise(Covr=mean(ARFR.Percent.Cover,na.rm=TRUE))
 
 ## Calculate deviation from expected cover for each plot of each regional mix
-eCovr_c1Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_c1"] - eCovr_c1.EP
-eCovr_c2Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_c2"] - eCovr_c2.EP
-eCovr_c3Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_c3"] - eCovr_c3.EP
-eCovr_c4Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_c4"] - eCovr_c4.EP
-eCovr_c5Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_c5"] - eCovr_c5.EP
+eCovr_r1Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r1"] - eCovr_r1.EP
+eCovr_r2Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r2"] - eCovr_r2.EP
+eCovr_r3Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r3"] - eCovr_r3.EP
+eCovr_r4Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r4"] - eCovr_r4.EP
+eCovr_r5Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r5"] - eCovr_r5.EP
 
 
 ## Combine diff mixes together & add values for x-axis for plotting
-eCovrDevs.EP <- c(eCovr_c1Dev.EP, eCovr_c2Dev.EP, eCovr_c3Dev.EP, eCovr_c4Dev.EP, eCovr_c5Dev.EP)
-xAx <- c(rep(1,length(eCovr_c1Dev.EP)), rep(2,length(eCovr_c2Dev.EP)), rep(3,length(eCovr_c3Dev.EP)),
-         rep(4,length(eCovr_c4Dev.EP)), rep(5,length(eCovr_c5Dev.EP)))
+eCovrDevs.EP <- c(eCovr_r1Dev.EP, eCovr_r2Dev.EP, eCovr_r3Dev.EP, eCovr_r4Dev.EP, eCovr_r5Dev.EP)
+xAx <- c(rep(1,length(eCovr_r1Dev.EP)), rep(2,length(eCovr_r2Dev.EP)), rep(3,length(eCovr_r3Dev.EP)),
+         rep(4,length(eCovr_r4Dev.EP)), rep(5,length(eCovr_r5Dev.EP)))
 
 eCovrDevs.ForPlotEP <- as.data.frame(cbind(eCovrDevs.EP, xAx))
 
@@ -2715,14 +2725,14 @@ abline(h=0)
 
 ## Plots as means and error 
 ## Calculate deviation from expected mean (avg of all plots) of each reg mix
-eMnCovr_c1Dev.EP <- CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="mix_c1"] - eCovr_c1.EP
-eMnCovr_c2Dev.EP <- CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="mix_c2"]  - eCovr_c2.EP
-eMnCovr_c3Dev.EP <- CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="mix_c3"]  - eCovr_c3.EP
-eMnCovr_c4Dev.EP <- CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="mix_c4"]  - eCovr_c4.EP
-eMnCovr_c5Dev.EP <- CovrAvgs.EP$Covr_MN[CovrAvgs.EP$Contents=="mix_c5"]  - eCovr_c5.EP
+eMnCovr_r1Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r1"] - eCovr_r1.EP
+eMnCovr_r2Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r2"]  - eCovr_r2.EP
+eMnCovr_r3Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r3"]  - eCovr_r3.EP
+eMnCovr_r4Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r4"]  - eCovr_r4.EP
+eMnCovr_r5Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r5"]  - eCovr_r5.EP
 
 ## Combine diff mixes together and add values for x-axis for plotting
-eMnCovrDevs.EP <- c(eMnCovr_c1Dev.EP, eMnCovr_c2Dev.EP, eMnCovr_c3Dev.EP, eMnCovr_c4Dev.EP, eMnCovr_c5Dev.EP)
+eMnCovrDevs.EP <- c(eMnCovr_r1Dev.EP, eMnCovr_r2Dev.EP, eMnCovr_r3Dev.EP, eMnCovr_r4Dev.EP, eMnCovr_r5Dev.EP)
 xAx <- c(1:5)
 
 eMnCovrDevsForPlotEP <- as.data.frame(cbind(eMnCovrDevs.EP, xAx))
@@ -2744,9 +2754,9 @@ unique(dats$Contents)
 
 ## Regional mix 1
 #mix_c1: LasAn, 314Jeff, 316Jeff
-covr_c1.1 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_6"]
-covr_c1.2 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_3"]
-covr_c1.3 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_2"]
+covr_c1.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_6"]
+covr_c1.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
+covr_c1.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
 
 smpl.covr$c1.1 <- sample(covr_c1.1[!is.na(covr_c1.1)], reps, replace=TRUE)
 smpl.covr$c1.2 <- sample(covr_c1.2[!is.na(covr_c1.2)], reps, replace=TRUE)
@@ -2756,17 +2766,17 @@ covr_c1.expBS <- smpl.covr$c1.1/3 + smpl.covr$c1.2/3 + smpl.covr$c1.3/3
 hist(covr_c1.expBS, breaks=100)
 covr_c1.expBSmn <- mean(covr_c1.expBS)
 
-covr_c1.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c1"] - covr_c1.expBSmn
+covr_c1.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r1"] - covr_c1.expBSmn
 
-t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c1"], covr_c1.expBS, paired="FALSE", conf.level=0.95,
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r1"], covr_c1.expBS, paired="FALSE", conf.level=0.95,
        var.equal=TRUE, alternative="two.sided")
 
 
 ## Regional mix 2
 #mix_c2: NM, 294, 316Jeff
-covr_c2.1 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_4"]
-covr_c2.2 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_1"]
-covr_c2.3 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_2"]
+covr_c2.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_4"]
+covr_c2.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c2.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
 
 smpl.covr$c2.1 <- sample(covr_c2.1[!is.na(covr_c2.1)], reps, replace=TRUE)
 smpl.covr$c2.2 <- sample(covr_c2.2[!is.na(covr_c2.2)], reps, replace=TRUE)
@@ -2776,17 +2786,17 @@ covr_c2.expBS <- smpl.covr$c2.1/3 + smpl.covr$c2.2/3 + smpl.covr$c2.3/3
 hist(covr_c2.expBS, breaks=50)
 covr_c2.expBSmn <- mean(covr_c2.expBS)
 
-covr_c2.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c2"] - covr_c2.expBSmn
+covr_c2.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r2"] - covr_c2.expBSmn
 
-t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c2"], covr_c2.expBS, paired="FALSE", conf.level=0.95,
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r2"], covr_c2.expBS, paired="FALSE", conf.level=0.95,
        var.equal=TRUE, alternative="two.sided")
 
 
 ## Regional mix 3
 #mix_c3: UT, 294, 314Jeff
-covr_c3.1 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_5"]
-covr_c3.2 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_1"]
-covr_c3.3 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_3"]
+covr_c3.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_5"]
+covr_c3.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c3.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
 
 smpl.covr$c3.1 <- sample(covr_c3.1[!is.na(covr_c3.1)], reps, replace=TRUE)
 smpl.covr$c3.2 <- sample(covr_c3.2[!is.na(covr_c3.2)], reps, replace=TRUE)
@@ -2796,17 +2806,17 @@ covr_c3.expBS <- smpl.covr$c3.1/3 + smpl.covr$c3.2/3 + smpl.covr$c3.3/3
 hist(covr_c3.expBS, breaks=50)
 covr_c3.expBSmn <- mean(covr_c3.expBS)
 
-covr_c3.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c3"] - covr_c3.expBSmn
+covr_c3.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r3"] - covr_c3.expBSmn
 
-t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c3"], covr_c3.expBS, paired="FALSE", conf.level=0.95,
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r3"], covr_c3.expBS, paired="FALSE", conf.level=0.95,
        var.equal=TRUE, alternative="two.sided")
 
 
 ## Regional mix 4
 #mix_c4: 294, 314Jeff, 316Jeff
-covr_c4.1 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_1"]
-covr_c4.2 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_3"]
-covr_c4.3 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_2"]
+covr_c4.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c4.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
+covr_c4.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
 
 smpl.covr$c4.1 <- sample(covr_c4.1[!is.na(covr_c4.1)], reps, replace=TRUE)
 smpl.covr$c4.2 <- sample(covr_c4.2[!is.na(covr_c4.2)], reps, replace=TRUE)
@@ -2816,17 +2826,17 @@ covr_c4.expBS <- smpl.covr$c4.1/3 + smpl.covr$c4.2/3 + smpl.covr$c4.3/3
 hist(covr_c4.expBS, breaks=50)
 covr_c4.expBSmn <- mean(covr_c4.expBS)
 
-covr_c4.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c4"] - covr_c4.expBSmn
+covr_c4.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r4"] - covr_c4.expBSmn
 
-t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c4"], covr_c4.expBS, paired="FALSE", conf.level=0.95,
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r4"], covr_c4.expBS, paired="FALSE", conf.level=0.95,
        var.equal=TRUE, alternative="two.sided")
 
 
 ## Regional mix 5
 #mix_c5: LasAn, 294, 316Jeff
-covr_c5.1 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_6"]
-covr_c5.2 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_1"]
-covr_c5.3 <- dats2406.PC$ARFR.Percent.Cover[dats2406.PC$Contents=="single_2"]
+covr_c5.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_6"]
+covr_c5.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c5.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
 
 smpl.covr$c5.1 <- sample(covr_c5.1[!is.na(covr_c5.1)], reps, replace=TRUE)
 smpl.covr$c5.2 <- sample(covr_c5.2[!is.na(covr_c5.2)], reps, replace=TRUE)
@@ -2836,13 +2846,259 @@ covr_c5.expBS <- smpl.covr$c5.1/3 + smpl.covr$c5.2/3 + smpl.covr$c5.3/3
 hist(covr_c5.expBS, breaks=50)
 covr_c5.expBSmn <- mean(covr_c5.expBS)
 
-covr_c5.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c5"] - covr_c5.expBSmn
+covr_c5.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r5"] - covr_c5.expBSmn
 
-t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_c5"], covr_c5.expBS, paired="FALSE", conf.level=0.95,
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r5"], covr_c5.expBS, paired="FALSE", conf.level=0.95,
        var.equal=TRUE, alternative="two.sided")
 ## ------------------------------------------
 
+## ARFR.Count 2026
+CovrAvgs25.PC <- dats25 %>%
+  filter(Site == "PC") %>%
+  group_by(Contents) %>% 
+  dplyr::summarise(Covr_MD=median(ARFR.Percent.Cover,na.rm=TRUE),
+                   Covr_MN=mean(ARFR.Percent.Cover,na.rm=TRUE),
+                   Covr_SE=calcSE(ARFR.Percent.Cover))
+CovrAvgs25.PC$MixCol[grepl("single", CovrAvgs.PC$Contents)] = "plum4"    
+CovrAvgs25.PC$MixCol[grepl("mix_r", CovrAvgs.PC$Contents)] = "grey80"     
+CovrAvgs25.PC$MixCol[grepl("mix_b", CovrAvgs.PC$Contents)] = "grey30"
 
+CovrAvgs25.PC
+
+eCovr_r1 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_6"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
+eCovr_r2 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_4"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
+eCovr_r3 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_5"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"])/3
+eCovr_r4 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_3"])/3
+eCovr_r5 <- (CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_6"] + 
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_1"] +
+               CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="single_2"])/3
+
+CovrByPlot.PC <- dats25 %>% filter(Site == "PC") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Covr=mean(ARFR.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected cover for each plot of each regional mix
+eCovr_r1Dev <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r1"] - eCovr_r1
+eCovr_r2Dev <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r2"] - eCovr_r2
+eCovr_r3Dev <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r3"] - eCovr_r3
+eCovr_r4Dev <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r4"] - eCovr_r4
+eCovr_r5Dev <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r5"] - eCovr_r5
+
+
+## Combine diff mixes together & add values for x-axis for plotting
+eCovrDevs <- c(eCovr_r1Dev, eCovr_r2Dev, eCovr_r3Dev, eCovr_r4Dev, eCovr_r5Dev)
+xAx <- c(rep(1,length(eCovr_r1Dev)), rep(2,length(eCovr_r2Dev)), rep(3,length(eCovr_r3Dev)),
+         rep(4,length(eCovr_r4Dev)), rep(5,length(eCovr_r5Dev)))
+
+eCovrDevsForPlot <- as.data.frame(cbind(eCovrDevs, xAx))
+
+plot(eCovrDevsForPlot$xAx, eCovrDevsForPlot$eCovrDevs, pch=16, ylim=c(-45,45),
+     cex=0.9, ylab="Deviation from expected\nvegetative cover (% cover)", col="grey45",
+     xlab="Regional Mix") 
+abline(h=0)
+
+
+## Plot means 
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnCovr_r1Dev <- CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="mix_r1"] - eCovr_r1
+eMnCovr_r2Dev <- CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="mix_r2"]  - eCovr_r2
+eMnCovr_r3Dev <- CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="mix_r3"]  - eCovr_r3
+eMnCovr_r4Dev <- CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="mix_r4"]  - eCovr_r4
+eMnCovr_r5Dev <- CovrAvgs25.PC$Covr_MN[CovrAvgs25.PC$Contents=="mix_r5"]  - eCovr_r5
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnCovrDevs <- c(eMnCovr_r1Dev, eMnCovr_r2Dev, eMnCovr_r3Dev, eMnCovr_r4Dev, eMnCovr_r5Dev)
+xAx <- c(1:5)
+
+eMnCovrDevsForPlot <- as.data.frame(cbind(eMnCovrDevs, xAx))
+
+points(eMnCovrDevsForPlot$xAx, eMnCovrDevsForPlot$eMnCovrDevs, pch=16,
+       cex=2, col="black") 
+
+
+
+
+## Site 2 (Eco Park)
+CovrAvgs25.EP <- dats25 %>% filter(Site == "EP") %>% group_by(Contents) %>% 
+  dplyr::summarise(Covr_MD=median(ARFR.Percent.Cover,na.rm=TRUE),
+                   Covr_MN=mean(ARFR.Percent.Cover,na.rm=TRUE),
+                   Covr_SE=calcSE(ARFR.Percent.Cover))
+
+eCovr_r1.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_6"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
+eCovr_r2.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_4"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
+eCovr_r3.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_5"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"])/3
+eCovr_r4.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_3"])/3
+eCovr_r5.EP <- (CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_6"] + 
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_1"] +
+                  CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="single_2"])/3
+
+CovrByPlot.EP <- dats25 %>% filter(Site == "EP") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Covr=mean(ARFR.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected cover for each plot of each regional mix
+eCovr_r1Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r1"] - eCovr_r1.EP
+eCovr_r2Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r2"] - eCovr_r2.EP
+eCovr_r3Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r3"] - eCovr_r3.EP
+eCovr_r4Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r4"] - eCovr_r4.EP
+eCovr_r5Dev.EP <- CovrByPlot.EP$Covr[CovrByPlot.EP$Contents=="mix_r5"] - eCovr_r5.EP
+
+
+## Combine diff mixes together & add values for x-axis for plotting
+eCovrDevs.EP <- c(eCovr_r1Dev.EP, eCovr_r2Dev.EP, eCovr_r3Dev.EP, eCovr_r4Dev.EP, eCovr_r5Dev.EP)
+xAx <- c(rep(1,length(eCovr_r1Dev.EP)), rep(2,length(eCovr_r2Dev.EP)), rep(3,length(eCovr_r3Dev.EP)),
+         rep(4,length(eCovr_r4Dev.EP)), rep(5,length(eCovr_r5Dev.EP)))
+
+eCovrDevs.ForPlotEP <- as.data.frame(cbind(eCovrDevs.EP, xAx))
+
+plot(eCovrDevs.ForPlotEP$xAx, eCovrDevs.ForPlotEP$eCovrDevs.EP, pch=16, ylim=c(-35,35),
+     cex=0.9, ylab="Deviation from expected\nvegetative cover (% cover)", col="grey45",
+     xlab="Regional Mix", main="Site 2") 
+abline(h=0)
+
+
+## Plots as means and error 
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnCovr_r1Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r1"] - eCovr_r1.EP
+eMnCovr_r2Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r2"]  - eCovr_r2.EP
+eMnCovr_r3Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r3"]  - eCovr_r3.EP
+eMnCovr_r4Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r4"]  - eCovr_r4.EP
+eMnCovr_r5Dev.EP <- CovrAvgs25.EP$Covr_MN[CovrAvgs25.EP$Contents=="mix_r5"]  - eCovr_r5.EP
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnCovrDevs.EP <- c(eMnCovr_r1Dev.EP, eMnCovr_r2Dev.EP, eMnCovr_r3Dev.EP, eMnCovr_r4Dev.EP, eMnCovr_r5Dev.EP)
+xAx <- c(1:5)
+
+eMnCovrDevsForPlotEP <- as.data.frame(cbind(eMnCovrDevs.EP, xAx))
+
+points(eMnCovrDevsForPlotEP$xAx, eMnCovrDevsForPlotEP$eMnCovrDevs.EP, pch=16,
+       cex=2, col="black") 
+## ----------------------
+
+
+
+## BOOTSTRAP TO GENERATE EXPECTED MIX PERFORMANCE
+reps <- 100
+smpl.covr <- as.data.frame(matrix(NA, reps, (5*3)))
+colnames(smpl.covr) <- c("c1.1","c1.2","c1.3","c2.1","c2.2","c2.3","c3.1","c3.2","c3.3",
+                         "c4.1","c4.2","c4.3","c5.1","c5.2","c5.3")
+
+
+unique(dats$Contents)
+
+## Regional mix 1
+#mix_c1: LasAn, 314Jeff, 316Jeff
+covr_c1.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_6"]
+covr_c1.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
+covr_c1.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
+
+smpl.covr$c1.1 <- sample(covr_c1.1[!is.na(covr_c1.1)], reps, replace=TRUE)
+smpl.covr$c1.2 <- sample(covr_c1.2[!is.na(covr_c1.2)], reps, replace=TRUE)
+smpl.covr$c1.3 <- sample(covr_c1.3[!is.na(covr_c1.3)], reps, replace=TRUE)
+
+covr_c1.expBS <- smpl.covr$c1.1/3 + smpl.covr$c1.2/3 + smpl.covr$c1.3/3
+hist(covr_c1.expBS, breaks=100)
+covr_c1.expBSmn <- mean(covr_c1.expBS)
+
+covr_c1.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r1"] - covr_c1.expBSmn
+
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r1"], covr_c1.expBS, paired="FALSE", conf.level=0.95,
+       var.equal=TRUE, alternative="two.sided")
+
+
+## Regional mix 2
+#mix_c2: NM, 294, 316Jeff
+covr_c2.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_4"]
+covr_c2.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c2.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
+
+smpl.covr$c2.1 <- sample(covr_c2.1[!is.na(covr_c2.1)], reps, replace=TRUE)
+smpl.covr$c2.2 <- sample(covr_c2.2[!is.na(covr_c2.2)], reps, replace=TRUE)
+smpl.covr$c2.3 <- sample(covr_c2.3[!is.na(covr_c2.3)], reps, replace=TRUE)
+
+covr_c2.expBS <- smpl.covr$c2.1/3 + smpl.covr$c2.2/3 + smpl.covr$c2.3/3
+hist(covr_c2.expBS, breaks=50)
+covr_c2.expBSmn <- mean(covr_c2.expBS)
+
+covr_c2.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r2"] - covr_c2.expBSmn
+
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r2"], covr_c2.expBS, paired="FALSE", conf.level=0.95,
+       var.equal=TRUE, alternative="two.sided")
+
+
+## Regional mix 3
+#mix_c3: UT, 294, 314Jeff
+covr_c3.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_5"]
+covr_c3.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c3.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
+
+smpl.covr$c3.1 <- sample(covr_c3.1[!is.na(covr_c3.1)], reps, replace=TRUE)
+smpl.covr$c3.2 <- sample(covr_c3.2[!is.na(covr_c3.2)], reps, replace=TRUE)
+smpl.covr$c3.3 <- sample(covr_c3.3[!is.na(covr_c3.3)], reps, replace=TRUE)
+
+covr_c3.expBS <- smpl.covr$c3.1/3 + smpl.covr$c3.2/3 + smpl.covr$c3.3/3
+hist(covr_c3.expBS, breaks=50)
+covr_c3.expBSmn <- mean(covr_c3.expBS)
+
+covr_c3.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r3"] - covr_c3.expBSmn
+
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r3"], covr_c3.expBS, paired="FALSE", conf.level=0.95,
+       var.equal=TRUE, alternative="two.sided")
+
+
+## Regional mix 4
+#mix_c4: 294, 314Jeff, 316Jeff
+covr_c4.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c4.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_3"]
+covr_c4.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
+
+smpl.covr$c4.1 <- sample(covr_c4.1[!is.na(covr_c4.1)], reps, replace=TRUE)
+smpl.covr$c4.2 <- sample(covr_c4.2[!is.na(covr_c4.2)], reps, replace=TRUE)
+smpl.covr$c4.3 <- sample(covr_c4.3[!is.na(covr_c4.3)], reps, replace=TRUE)
+
+covr_c4.expBS <- smpl.covr$c4.1/3 + smpl.covr$c4.2/3 + smpl.covr$c4.3/3
+hist(covr_c4.expBS, breaks=50)
+covr_c4.expBSmn <- mean(covr_c4.expBS)
+
+covr_c4.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r4"] - covr_c4.expBSmn
+
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r4"], covr_c4.expBS, paired="FALSE", conf.level=0.95,
+       var.equal=TRUE, alternative="two.sided")
+
+
+## Regional mix 5
+#mix_c5: LasAn, 294, 316Jeff
+covr_c5.1 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_6"]
+covr_c5.2 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_1"]
+covr_c5.3 <- dats25.PC$ARFR.Percent.Cover[dats25.PC$Contents=="single_2"]
+
+smpl.covr$c5.1 <- sample(covr_c5.1[!is.na(covr_c5.1)], reps, replace=TRUE)
+smpl.covr$c5.2 <- sample(covr_c5.2[!is.na(covr_c5.2)], reps, replace=TRUE)
+smpl.covr$c5.3 <- sample(covr_c5.3[!is.na(covr_c5.3)], reps, replace=TRUE)
+
+covr_c5.expBS <- smpl.covr$c5.1/3 + smpl.covr$c5.2/3 + smpl.covr$c5.3/3
+hist(covr_c5.expBS, breaks=50)
+covr_c5.expBSmn <- mean(covr_c5.expBS)
+
+covr_c5.devBS <- CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r5"] - covr_c5.expBSmn
+
+t.test(CovrByPlot.PC$Covr[CovrByPlot.PC$Contents=="mix_r5"], covr_c5.expBS, paired="FALSE", conf.level=0.95,
+       var.equal=TRUE, alternative="two.sided")
+## ------------------------------------------
 
 
 
