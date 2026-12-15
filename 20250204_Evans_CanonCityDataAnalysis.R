@@ -1523,19 +1523,19 @@ for (ee in 1:length(unique(dats$Contents))) {
 ## ** MAKE COL WITH MIX TYPE AND BEST AT EACH SITE **
 ## ** OR SUBSET DATA TO INCLUDE ONLY MIXES AND BEST SINGLE AT EACH SITE **
 ## ** THEN PLOT EACH MIX CATEGORY AND BEST SINGLE AT EACH SITE, AND BEST SIGNLE AVGED ACROSS SITES **
-Comb_subset <- filter(dats2409, Contents=="mix_c1" | Contents=="mix_c2" | Contents=="mix_c3" | Contents=="mix_c4" | Contents=="mix_c5" |
+Comb_subset <- filter(dats2409, Contents=="mix_r1" | Contents=="mix_r2" | Contents=="mix_r3" | Contents=="mix_r4" | Contents=="mix_r5" |
                                 Contents=="mix_b1" | Contents=="mix_b2" | Contents=="mix_b3" | Contents=="mix_b4" | Contents=="mix_b5" |
                                 Contents=="single_314Jeff" | Contents=="single_294" )
-Comb_subset.PC <- filter(dats2409.PC, Contents=="mix_c1" | Contents=="mix_c2" | Contents=="mix_c3" | Contents=="mix_c4" | Contents=="mix_c5" |
+Comb_subset.PC <- filter(dats2409.PC, Contents=="mix_r1" | Contents=="mix_r2" | Contents=="mix_r3" | Contents=="mix_r4" | Contents=="mix_r5" |
                         Contents=="mix_b1" | Contents=="mix_b2" | Contents=="mix_b3" | Contents=="mix_b4" | Contents=="mix_b5" |
                         Contents=="single_314Jeff" | Contents=="single_294" )
-Comb_subset.EP <- filter(dats2409.EP, Contents=="mix_c1" | Contents=="mix_c2" | Contents=="mix_c3" | Contents=="mix_c4" | Contents=="mix_c5" |
+Comb_subset.EP <- filter(dats2409.EP, Contents=="mix_r1" | Contents=="mix_r2" | Contents=="mix_r3" | Contents=="mix_r4" | Contents=="mix_r5" |
                         Contents=="mix_b1" | Contents=="mix_b2" | Contents=="mix_b3" | Contents=="mix_b4" | Contents=="mix_b5" |
                         Contents=="single_314Jeff" | Contents=="single_294" )
 
 
 Comb_subset$Type[grepl("mix_b", Comb_subset$Contents)] <- "Mix_B"  #Broad mixes
-Comb_subset$Type[grepl("mix_c", Comb_subset$Contents)] <- "Mix_C"  #Close mixes
+Comb_subset$Type[grepl("mix_r", Comb_subset$Contents)] <- "Mix_R"  #Close mixes
 Comb_subset$Type[grepl("single_314Jeff", Comb_subset$Contents)] <- "Single_314Jeff" 
 Comb_subset$Type[grepl("single_294", Comb_subset$Contents)] <- "Single_294"  
 
@@ -1601,17 +1601,17 @@ boxplot(CombPerfCovr ~ Site, data=dats2409, ylim=c(0,6),
 
 
 
-
+## Mikaely Evans Updated December 2026
 ## -------------------------------------------------------------------------------------------
 ## TRY PLOTTING DEVIATION FROM EXPECTED ------------------------------------------------------
 ## Dive into regional mixes to ask if observed is above or below expected based on constituent sources? 
 
 ## List what components are in each mix
-#mix_c1: LasAn, 314Jeff, 316Jeff
-#mix_c2: NM, 294, 316Jeff
-#mix_c3: UT, 294, 314Jeff
-#mix_c4: 294, 314Jeff, 316Jeff
-#mix_c5: LasAn, 294, 316Jeff
+#mix_r1: LasAn, 314Jeff, 316Jeff
+#mix_r2: NM, 294, 316Jeff
+#mix_r3: UT, 294, 314Jeff
+#mix_r4: 294, 314Jeff, 316Jeff
+#mix_r5: LasAn, 294, 316Jeff
 
 EmrgAvgs.PC
 
