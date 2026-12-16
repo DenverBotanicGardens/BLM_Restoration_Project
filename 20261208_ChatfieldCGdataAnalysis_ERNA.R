@@ -571,6 +571,8 @@ barXvals<-barplot(ERNA.mn$AliveYesNo22_MN, xlab=NA, ylab="Proportion alive", cex
 #arrows(barXvals, ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, barXvals, ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
 #       angle=90, length=0, col="black")
 
+## ** add line at 50%? **
+
 barXvals<-barplot(ERNA.mn$AliveYesNo23_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
 #arrows(barXvals, ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, barXvals, ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
