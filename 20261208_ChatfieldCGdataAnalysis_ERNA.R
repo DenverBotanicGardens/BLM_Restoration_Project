@@ -5,7 +5,7 @@
 
 
 rm(list=ls())
-#dev.off()
+dev.off()
 
 
 ## LOAD PACKAGES AND FUNCTIONS -------------------------------------------------
@@ -548,30 +548,32 @@ legend("topright", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decrea
 ## Bar plots of data (color by seed zone)
 
 ## Survival by year
-par(mfrow=c(3,2))
+par(mfrow=c(5,1))
+par(mar=c(4, 4, 2, 2), xpd=TRUE) ##c(bottom, left, top, right)
+
 #ERNA.mn <- ERNA.mn[order(ERNA.mn$AliveYesNo22_MN),]
-barXvals<-barplot(ERNA.mn$AliveYesNo22_MN, xlab=NA, ylab="Survival rate", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2022", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+barXvals<-barplot(ERNA.mn$AliveYesNo22_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2022", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
 arrows(barXvals, ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, barXvals, ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
        angle=90, length=0, col="black")
 
-barXvals<-barplot(ERNA.mn$AliveYesNo23_MN, xlab=NA, ylab="Survival rate", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2023", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+barXvals<-barplot(ERNA.mn$AliveYesNo23_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
 arrows(barXvals, ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, barXvals, ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
        angle=90, length=0, col="black")
 
-barXvals<-barplot(ERNA.mn$AliveYesNo24_MN, xlab=NA, ylab="Survival rate", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2024", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+barXvals<-barplot(ERNA.mn$AliveYesNo24_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
 arrows(barXvals, ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, barXvals, ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
        angle=90, length=0, col="black")
 
-barXvals<-barplot(ERNA.mn$AliveYesNo25_MN, xlab=NA, ylab="Survival rate", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2025", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+barXvals<-barplot(ERNA.mn$AliveYesNo25_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
 arrows(barXvals, ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, barXvals, ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
        angle=90, length=0, col="black")
 
-barXvals<-barplot(ERNA.mn$AliveYesNo26_MN, xlab=NA, ylab="Survival rate", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="Ericameria nauseosa - 2026", cex.main=1.5, col=ERNA.mn$HexCode, cex.names=0.9)
+barXvals<-barplot(ERNA.mn$AliveYesNo26_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #
 arrows(barXvals, ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, barXvals, ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
        angle=90, length=0, col="black")
 
@@ -581,13 +583,25 @@ legend("center", unique(ERNA.mn$SdZnAbbrev[order(ERNA.mn$SdZnOrder)]),
 
 ## ** Surv would be better visualized with points for each year in the same plot and connected with a line showing decline over time (x-axis)
 ## ** a line for each population. Or look at cumulative survival plotting ideas after data manipulation ** 
+ERNA.mnSurv <- ERNA.mn %>% dplyr::select(c("Source", starts_with("AliveYesNo") & ends_with("_MN")))
+ERNA.mnSurv <- left_join(ERNA.mnSurv, ERNA.biovar, by="Source")
+plot(x=1:5, y=ERNA.mnSurv[1,2:6], type="n", ylim=c(0.1,1))
+for (ss in 1:nrow(ERNA.mnSurv)) {
+  lines(1:5, ERNA.mnSurv[ss,2:6], col=ERNA.mnSurv$HexCode[ss], lwd=2)
+}
 
+
+
+#ERNA.mnSurvT <- t(ERNA.mnSurv)
+#cbind(ERNA.biovar$Source, ERNA.biovar$HexCode)
+#ERNA.mnSurvL <- pivot_longer(data=ERNA.mnSurv, cols=starts_with("AliveYesNo"), names_to="Year", values_to="Surv")
 
 
 
 ## Probability of flowering by year
 par(mfrow=c(1,4))
 ## ** add margin option to decrease white space **
+#par(mar=c(14, 10, 10, 3), xpd=TRUE) ##c(bottom, left, top, right)
 barplot(ERNA.mn$FlwrYesNo23_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
         names=ERNA.mn$PopAbbrev, main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
 arrows(barXvals, ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, barXvals, ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
@@ -630,6 +644,8 @@ arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.m
 
 ## ERNA - LOOK AT CORRELATION BETWEEN TRAITS ----------------------------------------------
 ## ** specifically size and other traits such as repro and maybe survival and flowering probability **
+plot(ERNA.meds$Height24_MD, ERNA.meds$ReproBM24_MD)
+
 
 #par(mfrow=c(1,1))
 #plot(ERNA.ht.mn$Height_MN, ERNA.gr.mn$Growth_MN, pch=19, col="black", cex=1.3,
