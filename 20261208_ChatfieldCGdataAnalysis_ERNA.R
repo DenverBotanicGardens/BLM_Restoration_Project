@@ -170,7 +170,7 @@ ERNA %>% group_by(Source) %>% dplyr::summarise(FlwrYesNo26_avg=mean(FlwrYesNo26,
 
 
 ## ** ALSO LOOK AT PROPORTION FLOWERING ON EACH DATE FROM 2023 & 2024 **
-## LOOK AT CHATGPT CODE AS GUIDE AND PLOT CUMULATIVE FLOWERING OVER TIME FOR EACH YEAR **
+## LOOK AT CHATGPT CODE AS GUIDE AND PLOT CUMULATIVE FLOWERING OVER TIME FOR EACH YEAR? **
 ## ---------------------------------------------------------------
 
 
@@ -273,7 +273,7 @@ str(ERNA$ReproBiomass2024_g)
 
 
 
-## Look at SLA in 2023 -------------------------------------------
+## LOOK AT SLA IN 2023 -------------------------------------------
 str(ERNA$SLA2023_mm2permg)
 str(ERNA$LeafArea_cm2)
 hist(ERNA$SLA2023_mm2permg)
@@ -383,13 +383,13 @@ boxplot(GrwthRate22_Specific ~ ERNA.sdznByMed, data=ERNA, las=2,
 
 
 ## Flowering time
-boxplot(DaysToFlwr23 ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Days to first flower in 2023", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="PHENOLOGY 2023")
+#boxplot(DaysToFlwr23 ~ ERNA.sdznByMed, data=ERNA, las=2,
+#        xlab=NA, ylab="Days to first flower in 2023", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
+#        cex.main=1.1, col=ERNA.meds$HexCode, main="PHENOLOGY 2023")
 
-boxplot(DaysToFlwr24 ~ ERNA.sdznByMed, data=ERNA, las=2,
-        xlab=NA, ylab="Days to first flower in 2024", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
-        cex.main=1.1, col=ERNA.meds$HexCode, main="PHENOLOGY 2024")
+#boxplot(DaysToFlwr24 ~ ERNA.sdznByMed, data=ERNA, las=2,
+#        xlab=NA, ylab="Days to first flower in 2024", cex.lab=1.25, cex.axis=0.99, names=ERNA.meds$PopAbbrev,
+#        cex.main=1.1, col=ERNA.meds$HexCode, main="PHENOLOGY 2024")
 
 
 
@@ -426,89 +426,96 @@ legend("center", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasi
 
 
 
-## Plots means as points and SE as error bars
-ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_MN=mean(AliveYesNo22,na.rm=TRUE), AliveYesNo22_SE=calcSE(AliveYesNo22),
-                                                          AliveYesNo23_MN=mean(AliveYesNo23,na.rm=TRUE), AliveYesNo23_SE=calcSE(AliveYesNo23), 
-                                                          AliveYesNo24_MN=mean(AliveYesNo24,na.rm=TRUE), AliveYesNo24_SE=calcSE(AliveYesNo24),
-                                                          AliveYesNo25_MN=mean(AliveYesNo25,na.rm=TRUE), AliveYesNo25_SE=calcSE(AliveYesNo25),
-                                                          AliveYesNo26_MN=mean(AliveYesNo26,na.rm=TRUE), AliveYesNo26_SE=calcSE(AliveYesNo26),
-                                                          DaysToFlwr23_MN=mean(DaysToFlwr23,na.rm=TRUE), DaysToFlwr23_SE=calcSE(DaysToFlwr23), 
-                                                          DaysToFlwr24_MN=mean(DaysToFlwr24,na.rm=TRUE), DaysToFlwr24_SE=calcSE(DaysToFlwr24), 
-                                                          FlwrYesNo23_MN=mean(FlwrYesNo23,na.rm=TRUE), FlwrYesNo23_SE=calcSE(FlwrYesNo23),
-                                                          FlwrYesNo24_MN=mean(FlwrYesNo24,na.rm=TRUE), FlwrYesNo24_SE=calcSE(FlwrYesNo24),
-                                                          FlwrYesNo25_MN=mean(FlwrYesNo25,na.rm=TRUE), FlwrYesNo25_SE=calcSE(FlwrYesNo25),
-                                                          FlwrYesNo26_MN=mean(FlwrYesNo26,na.rm=TRUE), FlwrYesNo26_SE=calcSE(FlwrYesNo26),
-                                                          ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
+## Plot means as points and SE as error bars
+#ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_MN=mean(AliveYesNo22,na.rm=TRUE), AliveYesNo22_SE=calcSE(AliveYesNo22),
+#                                                          AliveYesNo23_MN=mean(AliveYesNo23,na.rm=TRUE), AliveYesNo23_SE=calcSE(AliveYesNo23), 
+#                                                          AliveYesNo24_MN=mean(AliveYesNo24,na.rm=TRUE), AliveYesNo24_SE=calcSE(AliveYesNo24),
+#                                                          AliveYesNo25_MN=mean(AliveYesNo25,na.rm=TRUE), AliveYesNo25_SE=calcSE(AliveYesNo25),
+#                                                          AliveYesNo26_MN=mean(AliveYesNo26,na.rm=TRUE), AliveYesNo26_SE=calcSE(AliveYesNo26),
+#                                                          DaysToFlwr23_MN=mean(DaysToFlwr23,na.rm=TRUE), DaysToFlwr23_SE=calcSE(DaysToFlwr23), 
+#                                                          DaysToFlwr24_MN=mean(DaysToFlwr24,na.rm=TRUE), DaysToFlwr24_SE=calcSE(DaysToFlwr24), 
+#                                                          FlwrYesNo23_MN=mean(FlwrYesNo23,na.rm=TRUE), FlwrYesNo23_SE=calcSE(FlwrYesNo23),
+#                                                          FlwrYesNo24_MN=mean(FlwrYesNo24,na.rm=TRUE), FlwrYesNo24_SE=calcSE(FlwrYesNo24),
+#                                                          FlwrYesNo25_MN=mean(FlwrYesNo25,na.rm=TRUE), FlwrYesNo25_SE=calcSE(FlwrYesNo25),
+#                                                          FlwrYesNo26_MN=mean(FlwrYesNo26,na.rm=TRUE), FlwrYesNo26_SE=calcSE(FlwrYesNo26),
+#                                                          ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
+#                                                          ReproBM23_SE=calcSE(ReproBiomass_g), ReproBM24_SE=calcSE(ReproBiomass2024_g)) 
+
+ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
                                                           ReproBM23_SE=calcSE(ReproBiomass_g), ReproBM24_SE=calcSE(ReproBiomass2024_g)) 
+
+## ** Estimate Survival & flowering rate by dividing number alive by original number in early 2022 (surv) or number alive in given yr (flwr rate) ***
+ERNA.ctSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Ct=n())
+#ERNA.ct26Surv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo26_Ct=n()) #Same in all years
+ERNA.smSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Sm=sum(AliveYesNo22,na.rm=TRUE))
+ERNA.smSurv/ERNA.ctSurv
+ERNA.sm26Surv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo26_Sm=sum(AliveYesNo26,na.rm=TRUE))
+ERNA.sm26Surv/ERNA.ctSurv
+## ******************************************** ##
 
 ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
 ERNA.mn <- ERNA.mn[order(ERNA.mn$SdZnOrder),]
+
 
 ## Survival by year
 par(mfrow=c(3,2))
 ## ** add margin option to decrease white space **
 
-plot(c(1:20), ERNA.mn$AliveYesNo22_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
-     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2022")
-arrows(c(1:20), ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, c(1:20), ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$AliveYesNo22_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
+#     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2022")
+#arrows(c(1:20), ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, c(1:20), ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$AliveYesNo23_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
-     ylim=c(0.2,1.), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023")
-arrows(c(1:20), ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, c(1:20), ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$AliveYesNo23_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
+#     ylim=c(0.2,1.), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023")
+#arrows(c(1:20), ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, c(1:20), ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$AliveYesNo24_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
-     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024")
-arrows(c(1:20), ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, c(1:20), ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$AliveYesNo24_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
+#     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024")
+#arrows(c(1:20), ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, c(1:20), ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$AliveYesNo25_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
-     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2025")
-arrows(c(1:20), ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, c(1:20), ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$AliveYesNo25_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
+#     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2025")
+#arrows(c(1:20), ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, c(1:20), ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$AliveYesNo26_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
-     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2026")
-arrows(c(1:20), ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, c(1:20), ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$AliveYesNo26_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
+#     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2026")
+#arrows(c(1:20), ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, c(1:20), ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
+#       angle=90, length=0, col="grey")
 
-plot.new()
-legend("center", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), col="black",
-       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.25, pch=21)
 
 
 
 ## Probability of flowering by year
-par(mfrow=c(2,2))
-## ** add margin option to decrease white space **
-## ** and add pop labels, maybe remove 'Population'? **
-plot(c(1:20), ERNA.mn$FlwrYesNo23_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
-     ylim=c(0.5,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023")
-arrows(c(1:20), ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, c(1:20), ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
-       angle=90, length=0, col="grey")
+#par(mfrow=c(2,2))
+#plot(c(1:20), ERNA.mn$FlwrYesNo23_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
+#     ylim=c(0.5,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023")
+#arrows(c(1:20), ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, c(1:20), ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$FlwrYesNo24_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
-     ylim=c(0.3,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024")
-arrows(c(1:20), ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, c(1:20), ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$FlwrYesNo24_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
+#     ylim=c(0.3,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024")
+#arrows(c(1:20), ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, c(1:20), ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$FlwrYesNo25_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
-     ylim=c(0.2,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2025")
-arrows(c(1:20), ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, c(1:20), ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$FlwrYesNo25_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
+#     ylim=c(0.2,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2025")
+#arrows(c(1:20), ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, c(1:20), ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
+#       angle=90, length=0, col="grey")
 
-plot(c(1:20), ERNA.mn$FlwrYesNo26_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
-     ylim=c(0.2,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2026")
-arrows(c(1:20), ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, c(1:20), ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
-       angle=90, length=0, col="grey")
+#plot(c(1:20), ERNA.mn$FlwrYesNo26_MN, col="black", pch=21, cex=1.5, ylab="Flowering rate",xlab="Population",
+#     ylim=c(0.2,1.01), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2026")
+#arrows(c(1:20), ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, c(1:20), ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
+#       angle=90, length=0, col="grey")
 
 
 
 ## Days to flowering by year
 par(mfrow=c(1,2))
-## ** add margin option to decrease white space **
-## ** and add pop labels, maybe remove 'Population'? ** names=ERNA.mn$PopAbbrev, las=2
+## Add pop labels, maybe remove 'Population'? 
 plot(c(1:20), ERNA.mn$DaysToFlwr23_MN, col="black", pch=21, cex=1.5, ylab="Days to first flower",xlab="Population",
      ylim=c(185,252), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023")
 arrows(c(1:20), ERNA.mn$DaysToFlwr23_MN+ERNA.mn$DaysToFlwr23_SE, c(1:20), ERNA.mn$DaysToFlwr23_MN-ERNA.mn$DaysToFlwr23_SE,
@@ -519,33 +526,40 @@ plot(c(1:20), ERNA.mn$DaysToFlwr24_MN, col="black", pch=21, cex=1.5, ylab="Days 
 arrows(c(1:20), ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, c(1:20), ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE,
        angle=90, length=0, col="grey")
 
+plot.new()
+legend("center", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), col="black",
+       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.25, pch=21)
+
 
 
 
 ## Reproduction
 par(mfrow=c(1,2))
-## ** add margin option to decrease white space **
-## ** and add pop labels, maybe remove 'Population'? ** names=ERNA.mn$PopAbbrev, las=2
-plot(c(1:20), ERNA.mn$ReproBM23_MN, col="black", pch=21, cex=2.2, ylab="Reproductive biomass (g)",xlab="Population",
+par(mar=c(4, 4, 2, 2), xpd=TRUE) ##c(bottom, left, top, right)
+par(pty = "s")
+x_pos <- 1:20
+plot(c(1:20), ERNA.mn$ReproBM23_MN, col="black", pch=21, cex=1.8, ylab="Reproductive biomass (g)",xlab=NA,
      ylim=c(0,62), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2023", cex.main=1.5)
 arrows(c(1:20), ERNA.mn$ReproBM23_MN+ERNA.mn$ReproBM23_SE, c(1:20), ERNA.mn$ReproBM23_MN-ERNA.mn$ReproBM23_SE,
        angle=90, length=0, col="grey")
+axis(side=1, at=x_pos, labels=ERNA.mn$PopAbbrev, las=2, cex.axis=0.8)
 
-plot(c(1:20), ERNA.mn$ReproBM24_MN, col="black", pch=21, cex=2.2, ylab="Reproductive biomass (g)",xlab="Population",
+plot(c(1:20), ERNA.mn$ReproBM24_MN, col="black", pch=21, cex=1.8, ylab="Reproductive biomass (g)",xlab=NA,
      ylim=c(0,62), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2024", cex.main=1.5)
 arrows(c(1:20), ERNA.mn$ReproBM24_MN+ERNA.mn$ReproBM24_SE, c(1:20), ERNA.mn$ReproBM24_MN-ERNA.mn$ReproBM24_SE,
        angle=90, length=0, col="grey")
+axis(side=1, at=x_pos, labels=ERNA.mn$PopAbbrev, las=2, cex.axis=0.8)
 
 legend("topright", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), col="black",
-       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=1.3, pch=21)
+       pt.bg=unique(ERNA.meds$HexCode[order(ERNA.meds$SdZnOrder, decreasing=FALSE)]), cex=0.85, pch=21)
+## ---------------------------------------------------
 
 
 
 
 
 
-
-## Bar plots of data (color by seed zone)
+## Bar plots of data (color by seed zone) --------------
 
 ## Survival by year
 par(mfrow=c(5,1))
@@ -554,73 +568,69 @@ par(mar=c(4, 4, 2, 2), xpd=TRUE) ##c(bottom, left, top, right)
 #ERNA.mn <- ERNA.mn[order(ERNA.mn$AliveYesNo22_MN),]
 barXvals<-barplot(ERNA.mn$AliveYesNo22_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   main="2022", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
-arrows(barXvals, ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, barXvals, ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, barXvals, ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
+#       angle=90, length=0, col="black")
 
 barXvals<-barplot(ERNA.mn$AliveYesNo23_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
-arrows(barXvals, ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, barXvals, ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, barXvals, ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
+#       angle=90, length=0, col="black")
 
 barXvals<-barplot(ERNA.mn$AliveYesNo24_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
-arrows(barXvals, ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, barXvals, ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, barXvals, ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
+#       angle=90, length=0, col="black")
 
 barXvals<-barplot(ERNA.mn$AliveYesNo25_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
-arrows(barXvals, ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, barXvals, ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, barXvals, ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
+#       angle=90, length=0, col="black")
 
 barXvals<-barplot(ERNA.mn$AliveYesNo26_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
                   names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #
-arrows(barXvals, ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, barXvals, ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, barXvals, ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
+#       angle=90, length=0, col="black")
 
 plot.new()
 legend("center", unique(ERNA.mn$SdZnAbbrev[order(ERNA.mn$SdZnOrder)]), 
        col=unique(ERNA.mn$HexCode[order(ERNA.mn$SdZnOrder)]), cex=1.5, pch=19)
 
-## ** Surv would be better visualized with points for each year in the same plot and connected with a line showing decline over time (x-axis)
+## ** Surv might be better visualized with points for each year in the same plot and connected with a line showing decline over time (x-axis)
 ## ** a line for each population. Or look at cumulative survival plotting ideas after data manipulation ** 
-ERNA.mnSurv <- ERNA.mn %>% dplyr::select(c("Source", starts_with("AliveYesNo") & ends_with("_MN")))
-ERNA.mnSurv <- left_join(ERNA.mnSurv, ERNA.biovar, by="Source")
-plot(x=1:5, y=ERNA.mnSurv[1,2:6], type="n", ylim=c(0.1,1))
-for (ss in 1:nrow(ERNA.mnSurv)) {
-  lines(1:5, ERNA.mnSurv[ss,2:6], col=ERNA.mnSurv$HexCode[ss], lwd=2)
-}
+#ERNA.mnSurv <- ERNA.mn %>% dplyr::select(c("Source", starts_with("AliveYesNo") & ends_with("_MN")))
+#ERNA.mnSurv <- left_join(ERNA.mnSurv, ERNA.biovar, by="Source")
+#plot(x=1:5, y=ERNA.mnSurv[1,2:6], type="n", ylim=c(0.1,1))
+#for (ss in 1:nrow(ERNA.mnSurv)) {
+#  lines(1:5, ERNA.mnSurv[ss,2:6], col=ERNA.mnSurv$HexCode[ss], lwd=2)
+#}
 
 
 
-#ERNA.mnSurvT <- t(ERNA.mnSurv)
-#cbind(ERNA.biovar$Source, ERNA.biovar$HexCode)
-#ERNA.mnSurvL <- pivot_longer(data=ERNA.mnSurv, cols=starts_with("AliveYesNo"), names_to="Year", values_to="Surv")
-
+dev.off()
 
 
 ## Probability of flowering by year
-par(mfrow=c(1,4))
-## ** add margin option to decrease white space **
-#par(mar=c(14, 10, 10, 3), xpd=TRUE) ##c(bottom, left, top, right)
+par(mfrow=c(4,1))
+par(mar=c(4, 4, 3, 2), xpd=TRUE) ##c(bottom, left, top, right)
 barplot(ERNA.mn$FlwrYesNo23_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
         names=ERNA.mn$PopAbbrev, main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, barXvals, ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, barXvals, ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
+#       angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo24_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
         names=ERNA.mn$PopAbbrev, main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, barXvals, ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, barXvals, ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
+#       angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo25_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
         names=ERNA.mn$PopAbbrev, main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, barXvals, ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, barXvals, ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
+#       angle=90, length=0, col="black")
 
 barplot(ERNA.mn$FlwrYesNo26_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
         names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
-       angle=90, length=0, col="black")
+#arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
+#       angle=90, length=0, col="black")
 
 
 
@@ -643,7 +653,7 @@ arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.m
 
 
 ## ERNA - LOOK AT CORRELATION BETWEEN TRAITS ----------------------------------------------
-## ** specifically size and other traits such as repro and maybe survival and flowering probability **
+## specifically size and other traits such as repro and maybe survival and flowering probability **
 plot(ERNA.meds$Height24_MD, ERNA.meds$ReproBM24_MD)
 
 
@@ -751,6 +761,7 @@ bv.names <- c("Temperature Annual Range (BIO7)",
               "Mean Temp. Coldest Quarter (BIO11)","Precipitation Driest Quarter (BIO17)",
               "Precipitation Coldest Quarter (BIO19)")
 
+## Size
 ERNA.ht22.bv.mod <- lmer(Length_cm_20220915 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19) 
                        + (1|Block), data=ERNA)
 summary(ERNA.ht22.bv.mod)
@@ -761,7 +772,7 @@ plot(predictorEffects(ERNA.ht22.bv.mod))
 
 #Select model form for growth **
 
-
+## Flowering phenology
 ## Is negative binomial an appropriate model form for phenology?
 hist(ERNA$DaysToFlwr23)
 ERNA.df23.bv.mod <- glmer.nb(DaysToFlwr23 ~ scale(bio7) + scale(bio11) + scale(bio17) + scale(bio19)
@@ -843,22 +854,24 @@ eff.df24.bio11 <- as.data.frame(predictorEffects(ERNA.df24.bv.mod)[2]) #Extract 
 eff.df24.bio19 <- as.data.frame(predictorEffects(ERNA.df24.bv.mod)[4]) #Extract values for plotting model lines
 
 
-png("20250116_ERNAphenoVSclim.png", width=550, height=550, res=300, pointsize=6)
-plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr23_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2023, 
-     cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
+#png("20250116_ERNAphenoVSclim.png", width=550, height=550, res=300, pointsize=6)
+plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr23_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.6, main=2023, 
+     cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, cex.lab=1.3, ylim=c(185,245))#,
 #xlab="Mean Temp. Coldest Quarter (Deg. C)")
 arrows(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr23_MN-ERNA.mn$DaysToFlwr23_SE, as.vector(t(ERNA.mn$bio11)), 
        ERNA.mn$DaysToFlwr23_MN+ERNA.mn$DaysToFlwr23_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
 lines(eff.df23.bio11$bio11[,1], eff.df23.bio11$bio11[,2],lwd=0.9,col="black") #Model fit
-#abline(v=ERNA.biovar$bio11[20], col="red")
-dev.off()
+abline(v=ERNA.biovar$bio11[20], col="red")
+#dev.off()
 
-plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr24_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2024, 
-     cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
+plot(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr24_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.6, main=2024, 
+     cex.main=1.5, xlab=bv.names[2], ylab="Days to first flower", cex.lab=1, cex.axis=1, cex.lab=1.3, ylim=c(175,245))#,
 #xlab="Mean Temp. Coldest Quarter (Deg. C)")
 arrows(as.vector(t(ERNA.mn$bio11)), ERNA.mn$DaysToFlwr24_MN-ERNA.mn$DaysToFlwr24_SE, as.vector(t(ERNA.mn$bio11)), 
        ERNA.mn$DaysToFlwr24_MN+ERNA.mn$DaysToFlwr24_SE, angle=90, col="grey", code=3, length=0, lwd=0.9) #Error bars
 lines(eff.df24.bio11$bio11[,1], eff.df24.bio11$bio11[,2],lwd=0.9,col="black") #Model fit
+abline(v=ERNA.biovar$bio11[20], col="red")
+
 
 plot(as.vector(t(ERNA.mn$bio19)), ERNA.mn$DaysToFlwr24_MN, bg=ERNA.mn$HexCode, pch=21, col="black", cex=1.2, main=2024, 
      cex.main=1.5, xlab=bv.names[4], ylab="Days to first flower", cex.lab=1, cex.axis=1, ylim=c(187,240))#,
