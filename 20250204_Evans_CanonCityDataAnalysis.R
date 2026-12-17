@@ -3274,14 +3274,291 @@ eMnCovrDevsForPlotEP <- as.data.frame(cbind(eMnCovrDevs.EP, xAx))
 points(eMnCovrDevsForPlotEP$xAx, eMnCovrDevsForPlotEP$eMnCovrDevs.EP, pch=16,
        cex=2, col="black") 
 ## ----------------------
-# No bootstrap for Average Cover 2026 (can be added later)
+# Bootstrap can be added later for these plots
+
+
+## Reproductive Cover 2025
+ReproAvgs25.PC <- dats25 %>%
+  filter(Site == "PC") %>%
+  group_by(Contents) %>% 
+  dplyr::summarise(Repro_MD=median(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_MN=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_SE=calcSE(ARFR.Reproductive.Percent.Cover))
+ReproAvgs25.PC$MixCol[grepl("single", ReproAvgs25.PC$Contents)] = "plum4"    
+ReproAvgs25.PC$MixCol[grepl("mix_r", ReproAvgs25.PC$Contents)] = "grey80"     
+ReproAvgs25.PC$MixCol[grepl("mix_b", ReproAvgs25.PC$Contents)] = "grey30"
+
+## Calculate 'expected' repro for each regional mix based on additive of components
+eRepro_c1 <- (ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_6"] + 
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_3"] +
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_2"])/3
+eRepro_c2 <- (ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_4"] + 
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_1"] +
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_2"])/3
+eRepro_c3 <- (ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_5"] + 
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_1"] +
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_3"])/3
+eRepro_c4 <- (ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_2"] + 
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_1"] +
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_3"])/3
+eRepro_c5 <- (ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_6"] + 
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_1"] +
+                ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="single_2"])/3
+
+ReproByPlot25.PC <- dats25 %>% filter(Site == "PC") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Repro=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected for each plot of each close mix
+eRepro_c1Dev <- ReproByPlot25.PC$Repro[ReproByPlot25.PC$Contents=="mix_r1"] - eRepro_c1
+eRepro_c2Dev <- ReproByPlot25.PC$Repro[ReproByPlot25.PC$Contents=="mix_r2"] - eRepro_c2
+eRepro_c3Dev <- ReproByPlot25.PC$Repro[ReproByPlot25.PC$Contents=="mix_r3"] - eRepro_c3
+eRepro_c4Dev <- ReproByPlot25.PC$Repro[ReproByPlot25.PC$Contents=="mix_r4"] - eRepro_c4
+eRepro_c5Dev <- ReproByPlot25.PC$Repro[ReproByPlot25.PC$Contents=="mix_r5"] - eRepro_c5
+
+## Combine diff mixes together and add values for x-axis for plotting
+eReproDevs <- c(eRepro_c1Dev, eRepro_c2Dev, eRepro_c3Dev, eRepro_c4Dev, eRepro_c5Dev)
+xAx <- c(rep(1,length(eRepro_c1Dev)), rep(2,length(eRepro_c2Dev)), rep(3,length(eRepro_c3Dev)),
+         rep(4,length(eRepro_c4Dev)), rep(5,length(eRepro_c5Dev)))
+
+eReproDevsForPlot <- as.data.frame(cbind(eReproDevs, xAx))
+
+plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-45,45),
+     cex=0.9, ylab="Deviation from expected\nreproductive cover (% cover)", col="grey45",
+     xlab="Regional Mix", main = "Site 1")
+abline(h=0)
 
 
 
+## Add plot means
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnRepro_c1Dev <- ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="mix_r1"] - eRepro_c1
+eMnRepro_c2Dev <- ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="mix_r2"]  - eRepro_c2
+eMnRepro_c3Dev <- ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="mix_r3"]  - eRepro_c3
+eMnRepro_c4Dev <- ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="mix_r4"]  - eRepro_c4
+eMnRepro_c5Dev <- ReproAvgs25.PC$Repro_MN[ReproAvgs25.PC$Contents=="mix_r5"]  - eRepro_c5
+
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnReproDevs <- c(eMnRepro_c1Dev, eMnRepro_c2Dev, eMnRepro_c3Dev, eMnRepro_c4Dev, eMnRepro_c5Dev)
+xAx <- c(1:5)
+
+eMnReproDevsForPlot <- as.data.frame(cbind(eMnReproDevs, xAx))
+
+points(eMnReproDevsForPlot$xAx, eMnReproDevsForPlot$eMnReproDevs, pch=16,
+       cex=2, col="black") 
+
+
+ReproAvgs25.EP <- dats25 %>%
+  filter(Site == "EP") %>%
+  group_by(Contents) %>% 
+  dplyr::summarise(Repro_MD=median(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_MN=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_SE=calcSE(ARFR.Reproductive.Percent.Cover))
+ReproAvgs25.EP$MixCol[grepl("single", ReproAvgs25.EP$Contents)] = "plum4"    
+ReproAvgs25.EP$MixCol[grepl("mix_r", ReproAvgs25.EP$Contents)] = "grey80"     
+ReproAvgs25.EP$MixCol[grepl("mix_b", ReproAvgs25.EP$Contents)] = "grey30"
+
+## Calculate 'expected' repro for each regional mix based on additive of components
+eRepro_c1 <- (ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_6"] + 
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_3"] +
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_2"])/3
+eRepro_c2 <- (ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_4"] + 
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_1"] +
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_2"])/3
+eRepro_c3 <- (ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_5"] + 
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_1"] +
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_3"])/3
+eRepro_c4 <- (ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_2"] + 
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_1"] +
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_3"])/3
+eRepro_c5 <- (ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_6"] + 
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_1"] +
+                ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="single_2"])/3
+
+ReproByPlot25.EP <- dats25 %>% filter(Site == "EP") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Repro=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected for each plot of each close mix
+eRepro_c1Dev <- ReproByPlot25.EP$Repro[ReproByPlot25.EP$Contents=="mix_r1"] - eRepro_c1
+eRepro_c2Dev <- ReproByPlot25.EP$Repro[ReproByPlot25.EP$Contents=="mix_r2"] - eRepro_c2
+eRepro_c3Dev <- ReproByPlot25.EP$Repro[ReproByPlot25.EP$Contents=="mix_r3"] - eRepro_c3
+eRepro_c4Dev <- ReproByPlot25.EP$Repro[ReproByPlot25.EP$Contents=="mix_r4"] - eRepro_c4
+eRepro_c5Dev <- ReproByPlot25.EP$Repro[ReproByPlot25.EP$Contents=="mix_r5"] - eRepro_c5
+
+## Combine diff mixes together and add values for x-axis for plotting
+eReproDevs <- c(eRepro_c1Dev, eRepro_c2Dev, eRepro_c3Dev, eRepro_c4Dev, eRepro_c5Dev)
+xAx <- c(rep(1,length(eRepro_c1Dev)), rep(2,length(eRepro_c2Dev)), rep(3,length(eRepro_c3Dev)),
+         rep(4,length(eRepro_c4Dev)), rep(5,length(eRepro_c5Dev)))
+
+eReproDevsForPlot <- as.data.frame(cbind(eReproDevs, xAx))
+
+plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-45,45),
+     cex=0.9, ylab="Deviation from expected\nreproductive cover (% cover)", col="grey45",
+     xlab="Regional Mix", main = "Site 2")
+abline(h=0)
 
 
 
+## Add plot means
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnRepro_c1Dev <- ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="mix_r1"] - eRepro_c1
+eMnRepro_c2Dev <- ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="mix_r2"]  - eRepro_c2
+eMnRepro_c3Dev <- ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="mix_r3"]  - eRepro_c3
+eMnRepro_c4Dev <- ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="mix_r4"]  - eRepro_c4
+eMnRepro_c5Dev <- ReproAvgs25.EP$Repro_MN[ReproAvgs25.EP$Contents=="mix_r5"]  - eRepro_c5
 
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnReproDevs <- c(eMnRepro_c1Dev, eMnRepro_c2Dev, eMnRepro_c3Dev, eMnRepro_c4Dev, eMnRepro_c5Dev)
+xAx <- c(1:5)
+
+eMnReproDevsForPlot <- as.data.frame(cbind(eMnReproDevs, xAx))
+
+points(eMnReproDevsForPlot$xAx, eMnReproDevsForPlot$eMnReproDevs, pch=16,
+       cex=2, col="black") 
+
+
+
+## Reproductive Cover 2026
+
+ReproAvgs26.PC <- dats26 %>%
+  filter(Site == "PC") %>%
+  group_by(Contents) %>% 
+  dplyr::summarise(Repro_MD=median(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_MN=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_SE=calcSE(ARFR.Reproductive.Percent.Cover))
+ReproAvgs26.PC$MixCol[grepl("single", ReproAvgs26.PC$Contents)] = "plum4"    
+ReproAvgs26.PC$MixCol[grepl("mix_r", ReproAvgs26.PC$Contents)] = "grey80"     
+ReproAvgs26.PC$MixCol[grepl("mix_b", ReproAvgs26.PC$Contents)] = "grey30"
+
+## Calculate 'expected' repro for each regional mix based on additive of components
+eRepro_c1 <- (ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_6"] + 
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_3"] +
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_2"])/3
+eRepro_c2 <- (ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_4"] + 
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_1"] +
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_2"])/3
+eRepro_c3 <- (ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_5"] + 
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_1"] +
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_3"])/3
+eRepro_c4 <- (ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_2"] + 
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_1"] +
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_3"])/3
+eRepro_c5 <- (ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_6"] + 
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_1"] +
+                ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="single_2"])/3
+
+ReproByPlot26.PC <- dats26 %>% filter(Site == "PC") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Repro=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected for each plot of each close mix
+eRepro_c1Dev <- ReproByPlot26.PC$Repro[ReproByPlot26.PC$Contents=="mix_r1"] - eRepro_c1
+eRepro_c2Dev <- ReproByPlot26.PC$Repro[ReproByPlot26.PC$Contents=="mix_r2"] - eRepro_c2
+eRepro_c3Dev <- ReproByPlot26.PC$Repro[ReproByPlot26.PC$Contents=="mix_r3"] - eRepro_c3
+eRepro_c4Dev <- ReproByPlot26.PC$Repro[ReproByPlot26.PC$Contents=="mix_r4"] - eRepro_c4
+eRepro_c5Dev <- ReproByPlot26.PC$Repro[ReproByPlot26.PC$Contents=="mix_r5"] - eRepro_c5
+
+## Combine diff mixes together and add values for x-axis for plotting
+eReproDevs <- c(eRepro_c1Dev, eRepro_c2Dev, eRepro_c3Dev, eRepro_c4Dev, eRepro_c5Dev)
+xAx <- c(rep(1,length(eRepro_c1Dev)), rep(2,length(eRepro_c2Dev)), rep(3,length(eRepro_c3Dev)),
+         rep(4,length(eRepro_c4Dev)), rep(5,length(eRepro_c5Dev)))
+
+eReproDevsForPlot <- as.data.frame(cbind(eReproDevs, xAx))
+
+plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-45,45),
+     cex=0.9, ylab="Deviation from expected\nreproductive cover (% cover)", col="grey45",
+     xlab="Regional Mix", main = "Site 1")
+abline(h=0)
+
+
+
+## Add plot means
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnRepro_c1Dev <- ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="mix_r1"] - eRepro_c1
+eMnRepro_c2Dev <- ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="mix_r2"]  - eRepro_c2
+eMnRepro_c3Dev <- ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="mix_r3"]  - eRepro_c3
+eMnRepro_c4Dev <- ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="mix_r4"]  - eRepro_c4
+eMnRepro_c5Dev <- ReproAvgs26.PC$Repro_MN[ReproAvgs26.PC$Contents=="mix_r5"]  - eRepro_c5
+
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnReproDevs <- c(eMnRepro_c1Dev, eMnRepro_c2Dev, eMnRepro_c3Dev, eMnRepro_c4Dev, eMnRepro_c5Dev)
+xAx <- c(1:5)
+
+eMnReproDevsForPlot <- as.data.frame(cbind(eMnReproDevs, xAx))
+
+points(eMnReproDevsForPlot$xAx, eMnReproDevsForPlot$eMnReproDevs, pch=16,
+       cex=2, col="black") 
+
+
+ReproAvgs26.EP <- dats %>%
+  filter(Site == "EP", year == 2026) %>%
+  group_by(Contents) %>% 
+  dplyr::summarise(Repro_MD=median(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_MN=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE),
+                   Repro_SE=calcSE(ARFR.Reproductive.Percent.Cover))
+ReproAvgs26.EP$MixCol[grepl("single", ReproAvgs26.EP$Contents)] = "plum4"    
+ReproAvgs26.EP$MixCol[grepl("mix_r", ReproAvgs26.EP$Contents)] = "grey80"     
+ReproAvgs26.EP$MixCol[grepl("mix_b", ReproAvgs26.EP$Contents)] = "grey30"
+
+## Calculate 'expected' repro for each regional mix based on additive of components
+eRepro_c1 <- (ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_6"] + 
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_3"] +
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_2"])/3
+eRepro_c2 <- (ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_4"] + 
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_1"] +
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_2"])/3
+eRepro_c3 <- (ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_5"] + 
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_1"] +
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_3"])/3
+eRepro_c4 <- (ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_2"] + 
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_1"] +
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_3"])/3
+eRepro_c5 <- (ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_6"] + 
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_1"] +
+                ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="single_2"])/3
+
+ReproByPlot26.EP <- dats26 %>% filter(Site == "EP") %>% group_by(Contents, Plot.Number) %>% 
+  dplyr::summarise(Repro=mean(ARFR.Reproductive.Percent.Cover,na.rm=TRUE))
+
+## Calculate deviation from expected for each plot of each close mix
+eRepro_c1Dev <- ReproByPlot26.EP$Repro[ReproByPlot26.EP$Contents=="mix_r1"] - eRepro_c1
+eRepro_c2Dev <- ReproByPlot26.EP$Repro[ReproByPlot26.EP$Contents=="mix_r2"] - eRepro_c2
+eRepro_c3Dev <- ReproByPlot26.EP$Repro[ReproByPlot26.EP$Contents=="mix_r3"] - eRepro_c3
+eRepro_c4Dev <- ReproByPlot26.EP$Repro[ReproByPlot26.EP$Contents=="mix_r4"] - eRepro_c4
+eRepro_c5Dev <- ReproByPlot26.EP$Repro[ReproByPlot26.EP$Contents=="mix_r5"] - eRepro_c5
+
+## Combine diff mixes together and add values for x-axis for plotting
+eReproDevs <- c(eRepro_c1Dev, eRepro_c2Dev, eRepro_c3Dev, eRepro_c4Dev, eRepro_c5Dev)
+xAx <- c(rep(1,length(eRepro_c1Dev)), rep(2,length(eRepro_c2Dev)), rep(3,length(eRepro_c3Dev)),
+         rep(4,length(eRepro_c4Dev)), rep(5,length(eRepro_c5Dev)))
+
+eReproDevsForPlot <- as.data.frame(cbind(eReproDevs, xAx))
+
+plot(eReproDevsForPlot$xAx, eReproDevsForPlot$eReproDevs, pch=16, ylim=c(-45,45),
+     cex=0.9, ylab="Deviation from expected\nreproductive cover (% cover)", col="grey45",
+     xlab="Regional Mix", main = "Site 2")
+abline(h=0)
+
+
+
+## Add plot means
+## Calculate deviation from expected mean (avg of all plots) of each reg mix
+eMnRepro_c1Dev <- ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="mix_r1"] - eRepro_c1
+eMnRepro_c2Dev <- ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="mix_r2"]  - eRepro_c2
+eMnRepro_c3Dev <- ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="mix_r3"]  - eRepro_c3
+eMnRepro_c4Dev <- ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="mix_r4"]  - eRepro_c4
+eMnRepro_c5Dev <- ReproAvgs26.EP$Repro_MN[ReproAvgs26.EP$Contents=="mix_r5"]  - eRepro_c5
+
+
+## Combine diff mixes together and add values for x-axis for plotting
+eMnReproDevs <- c(eMnRepro_c1Dev, eMnRepro_c2Dev, eMnRepro_c3Dev, eMnRepro_c4Dev, eMnRepro_c5Dev)
+xAx <- c(1:5)
+
+eMnReproDevsForPlot <- as.data.frame(cbind(eMnReproDevs, xAx))
+
+points(eMnReproDevsForPlot$xAx, eMnReproDevsForPlot$eMnReproDevs, pch=16,
+       cex=2, col="black") 
 
 
 
