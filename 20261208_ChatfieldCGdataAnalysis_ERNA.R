@@ -205,11 +205,10 @@ ERNA$AliveYesNo26[ERNA$Survival_20260924==0] <- 0
 ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo26_Avg=mean(AliveYesNo26,na.rm=TRUE))
 
 
-## ** ESTIMATE SURVIVAL FOR 2023-2026 **
-## ** (look at phenology estimates of days to first flower, do similar things for surv: days to death?)
+## ** ESTIMATE SURVIVAL FOR 2023-2026? **
+## ** look at phenology estimates of days to first flower, & do similar things for surv: days to death?)
 ## ** And/or look at ChatGPT code suggestion for cumulative survival over time ** 
 ## ---------------------------------------------------------------
-
 
 
 
@@ -427,39 +426,41 @@ legend("center", unique(ERNA.meds$SdZnAbbrev[order(ERNA.meds$SdZnOrder, decreasi
 
 
 ## Plot means as points and SE as error bars
-#ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_MN=mean(AliveYesNo22,na.rm=TRUE), AliveYesNo22_SE=calcSE(AliveYesNo22),
-#                                                          AliveYesNo23_MN=mean(AliveYesNo23,na.rm=TRUE), AliveYesNo23_SE=calcSE(AliveYesNo23), 
-#                                                          AliveYesNo24_MN=mean(AliveYesNo24,na.rm=TRUE), AliveYesNo24_SE=calcSE(AliveYesNo24),
-#                                                          AliveYesNo25_MN=mean(AliveYesNo25,na.rm=TRUE), AliveYesNo25_SE=calcSE(AliveYesNo25),
-#                                                          AliveYesNo26_MN=mean(AliveYesNo26,na.rm=TRUE), AliveYesNo26_SE=calcSE(AliveYesNo26),
-#                                                          DaysToFlwr23_MN=mean(DaysToFlwr23,na.rm=TRUE), DaysToFlwr23_SE=calcSE(DaysToFlwr23), 
-#                                                          DaysToFlwr24_MN=mean(DaysToFlwr24,na.rm=TRUE), DaysToFlwr24_SE=calcSE(DaysToFlwr24), 
-#                                                          FlwrYesNo23_MN=mean(FlwrYesNo23,na.rm=TRUE), FlwrYesNo23_SE=calcSE(FlwrYesNo23),
-#                                                          FlwrYesNo24_MN=mean(FlwrYesNo24,na.rm=TRUE), FlwrYesNo24_SE=calcSE(FlwrYesNo24),
-#                                                          FlwrYesNo25_MN=mean(FlwrYesNo25,na.rm=TRUE), FlwrYesNo25_SE=calcSE(FlwrYesNo25),
-#                                                          FlwrYesNo26_MN=mean(FlwrYesNo26,na.rm=TRUE), FlwrYesNo26_SE=calcSE(FlwrYesNo26),
-#                                                          ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
-#                                                          ReproBM23_SE=calcSE(ReproBiomass_g), ReproBM24_SE=calcSE(ReproBiomass2024_g)) 
+#ERNA.ctSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Ct=n())
+#ERNA.smSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Sm=sum(AliveYesNo22,na.rm=TRUE))
+#ERNA.smSurv/ERNA.ctSurv
+## ** Confrim that flowering rate (dividing number flwring by number alive in given yr?) is calculated correctly **
 
-ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
+ERNA.ct <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo_CT=sum(!is.na(AliveYesNo22)), AliveYesNo22_AL=sum(AliveYesNo22,na.rm=TRUE),
+                                                          AliveYesNo23_AL=sum(AliveYesNo23,na.rm=TRUE), AliveYesNo24_AL=sum(AliveYesNo24,na.rm=TRUE), 
+                                                          AliveYesNo25_AL=sum(AliveYesNo25,na.rm=TRUE), AliveYesNo26_AL=sum(AliveYesNo26,na.rm=TRUE),
+                                                          FlwrYesNo23_CT=sum(!is.na(FlwrYesNo23)), FlwrYesNo23_FL=sum(FlwrYesNo23,na.rm=TRUE),
+                                                          FlwrYesNo24_CT=sum(!is.na(FlwrYesNo24)), FlwrYesNo24_FL=sum(FlwrYesNo24,na.rm=TRUE),
+                                                          FlwrYesNo25_CT=sum(!is.na(FlwrYesNo25)), FlwrYesNo25_FL=sum(FlwrYesNo25,na.rm=TRUE),
+                                                          FlwrYesNo26_CT=sum(!is.na(FlwrYesNo26)), FlwrYesNo26_FL=sum(FlwrYesNo26,na.rm=TRUE)) 
+
+ERNA.ct <- ERNA.ct %>% mutate(AliveProp22=AliveYesNo22_AL/AliveYesNo_CT, AliveProp23=AliveYesNo23_AL/AliveYesNo_CT, AliveProp24=AliveYesNo24_AL/AliveYesNo_CT,
+                              AliveProp25=AliveYesNo25_AL/AliveYesNo_CT, AliveProp26=AliveYesNo26_AL/AliveYesNo_CT, 
+                              FlwrProp23=FlwrYesNo23_FL/FlwrYesNo23_CT, FlwrProp24=FlwrYesNo24_FL/FlwrYesNo24_CT,
+                              FlwrProp25=FlwrYesNo25_FL/FlwrYesNo25_CT, FlwrProp26=FlwrYesNo26_FL/FlwrYesNo26_CT)
+                                                          
+                                                          
+
+ERNA.mn <- ERNA %>% group_by(Source) %>% dplyr::summarise(DaysToFlwr23_MN=mean(DaysToFlwr23,na.rm=TRUE), DaysToFlwr23_SE=calcSE(DaysToFlwr23), 
+                                                          DaysToFlwr24_MN=mean(DaysToFlwr24,na.rm=TRUE), DaysToFlwr24_SE=calcSE(DaysToFlwr24), 
+                                                          ReproBM23_MN=mean(ReproBiomass_g,na.rm=TRUE), ReproBM24_MN=mean(ReproBiomass2024_g,na.rm=TRUE),
                                                           ReproBM23_SE=calcSE(ReproBiomass_g), ReproBM24_SE=calcSE(ReproBiomass2024_g)) 
 
-## ** Estimate Survival & flowering rate by dividing number alive by original number in early 2022 (surv) or number alive in given yr (flwr rate) ***
-ERNA.ctSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Ct=n())
-#ERNA.ct26Surv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo26_Ct=n()) #Same in all years
-ERNA.smSurv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo22_Sm=sum(AliveYesNo22,na.rm=TRUE))
-ERNA.smSurv/ERNA.ctSurv
-ERNA.sm26Surv <- ERNA %>% group_by(Source) %>% dplyr::summarise(AliveYesNo26_Sm=sum(AliveYesNo26,na.rm=TRUE))
-ERNA.sm26Surv/ERNA.ctSurv
-## ******************************************** ##
 
 ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
 ERNA.mn <- ERNA.mn[order(ERNA.mn$SdZnOrder),]
 
+ERNA.ct <- left_join(ERNA.ct, ERNA.biovar, by="Source")
+ERNA.ct <- ERNA.ct[order(ERNA.ct$SdZnOrder),]
+
 
 ## Survival by year
-par(mfrow=c(3,2))
-## ** add margin option to decrease white space **
+#par(mfrow=c(3,2))
 
 #plot(c(1:20), ERNA.mn$AliveYesNo22_MN, col="black", pch=21, cex=1.5, ylab="Survival rate",xlab="Population",
 #     ylim=c(0.2,1), bg=ERNA.mn$HexCode, xaxt="n",cex.lab=1.2, main="2022")
@@ -566,39 +567,31 @@ par(mfrow=c(5,1))
 par(mar=c(4, 4, 2, 2), xpd=TRUE) ##c(bottom, left, top, right)
 
 #ERNA.mn <- ERNA.mn[order(ERNA.mn$AliveYesNo22_MN),]
-barXvals<-barplot(ERNA.mn$AliveYesNo22_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
-                  main="2022", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
-#arrows(barXvals, ERNA.mn$AliveYesNo22_MN+ERNA.mn$AliveYesNo22_SE, barXvals, ERNA.mn$AliveYesNo22_MN-ERNA.mn$AliveYesNo22_SE,
+barXvals<-barplot(ERNA.ct$AliveProp22, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2022", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9) #names=ERNA.ct$PopAbbrev, 
+#arrows(barXvals, ERNA.ct$AliveYesNo22_MN+ERNA.ct$AliveYesNo22_SE, barXvals, ERNA.ct$AliveYesNo22_MN-ERNA.ct$AliveYesNo22_SE,
 #       angle=90, length=0, col="black")
 
 ## ** add line at 50%? **
 
-barXvals<-barplot(ERNA.mn$AliveYesNo23_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
-                  main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
-#arrows(barXvals, ERNA.mn$AliveYesNo23_MN+ERNA.mn$AliveYesNo23_SE, barXvals, ERNA.mn$AliveYesNo23_MN-ERNA.mn$AliveYesNo23_SE,
-#       angle=90, length=0, col="black")
+barXvals<-barplot(ERNA.ct$AliveProp23, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2023", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9) #names=ERNA.ct$PopAbbrev
 
-barXvals<-barplot(ERNA.mn$AliveYesNo24_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
-                  main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev
-#arrows(barXvals, ERNA.mn$AliveYesNo24_MN+ERNA.mn$AliveYesNo24_SE, barXvals, ERNA.mn$AliveYesNo24_MN-ERNA.mn$AliveYesNo24_SE,
-#       angle=90, length=0, col="black")
+barXvals<-barplot(ERNA.ct$AliveProp24, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2024", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9) #names=ERNA.ct$PopAbbrev
 
-barXvals<-barplot(ERNA.mn$AliveYesNo25_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
-                  main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #names=ERNA.mn$PopAbbrev, 
-#arrows(barXvals, ERNA.mn$AliveYesNo25_MN+ERNA.mn$AliveYesNo25_SE, barXvals, ERNA.mn$AliveYesNo25_MN-ERNA.mn$AliveYesNo25_SE,
-#       angle=90, length=0, col="black")
+barXvals<-barplot(ERNA.ct$AliveProp25, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  main="2025", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9) #names=ERNA.ct$PopAbbrev, 
 
-barXvals<-barplot(ERNA.mn$AliveYesNo26_MN, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
-                  names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9) #
-#arrows(barXvals, ERNA.mn$AliveYesNo26_MN+ERNA.mn$AliveYesNo26_SE, barXvals, ERNA.mn$AliveYesNo26_MN-ERNA.mn$AliveYesNo26_SE,
-#       angle=90, length=0, col="black")
+barXvals<-barplot(ERNA.ct$AliveProp26, xlab=NA, ylab="Proportion alive", cex.lab=1.3, las=2, ylim=c(0,1),
+                  names=ERNA.ct$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9) #
 
 plot.new()
-legend("center", unique(ERNA.mn$SdZnAbbrev[order(ERNA.mn$SdZnOrder)]), 
-       col=unique(ERNA.mn$HexCode[order(ERNA.mn$SdZnOrder)]), cex=1.5, pch=19)
+legend("center", unique(ERNA.ct$SdZnAbbrev[order(ERNA.ct$SdZnOrder)]), 
+       col=unique(ERNA.ct$HexCode[order(ERNA.ct$SdZnOrder)]), cex=1.5, pch=19)
 
-## ** Surv might be better visualized with points for each year in the same plot and connected with a line showing decline over time (x-axis)
-## ** a line for each population. Or look at cumulative survival plotting ideas after data manipulation ** 
+
+## Try surv visualized w points for each yr in the same plot and connected with a line (1/pop) showing decline over time (x-axis)
 #ERNA.mnSurv <- ERNA.mn %>% dplyr::select(c("Source", starts_with("AliveYesNo") & ends_with("_MN")))
 #ERNA.mnSurv <- left_join(ERNA.mnSurv, ERNA.biovar, by="Source")
 #plot(x=1:5, y=ERNA.mnSurv[1,2:6], type="n", ylim=c(0.1,1))
@@ -614,25 +607,17 @@ dev.off()
 ## Probability of flowering by year
 par(mfrow=c(4,1))
 par(mar=c(4, 4, 3, 2), xpd=TRUE) ##c(bottom, left, top, right)
-barplot(ERNA.mn$FlwrYesNo23_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="2023", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-#arrows(barXvals, ERNA.mn$FlwrYesNo23_MN+ERNA.mn$FlwrYesNo23_SE, barXvals, ERNA.mn$FlwrYesNo23_MN-ERNA.mn$FlwrYesNo23_SE,
-#       angle=90, length=0, col="black")
+barplot(ERNA.ct$FlwrProp23, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
+        main="2023", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9)
 
-barplot(ERNA.mn$FlwrYesNo24_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="2024", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-#arrows(barXvals, ERNA.mn$FlwrYesNo24_MN+ERNA.mn$FlwrYesNo24_SE, barXvals, ERNA.mn$FlwrYesNo24_MN-ERNA.mn$FlwrYesNo24_SE,
-#       angle=90, length=0, col="black")
+barplot(ERNA.ct$FlwrProp24, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
+        main="2024", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9)
 
-barplot(ERNA.mn$FlwrYesNo25_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="2025", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-#arrows(barXvals, ERNA.mn$FlwrYesNo25_MN+ERNA.mn$FlwrYesNo25_SE, barXvals, ERNA.mn$FlwrYesNo25_MN-ERNA.mn$FlwrYesNo25_SE,
-#       angle=90, length=0, col="black")
+barplot(ERNA.ct$FlwrProp25, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
+        main="2025", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9)
 
-barplot(ERNA.mn$FlwrYesNo26_MN, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
-        names=ERNA.mn$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.mn$HexCode, cex.names=0.9)
-#arrows(barXvals, ERNA.mn$FlwrYesNo26_MN+ERNA.mn$FlwrYesNo26_SE, barXvals, ERNA.mn$FlwrYesNo26_MN-ERNA.mn$FlwrYesNo26_SE,
-#       angle=90, length=0, col="black")
+barplot(ERNA.ct$FlwrProp26, xlab=NA, ylab="Flowering rate", cex.lab=1.3, las=2, ylim=c(0,1),
+        names=ERNA.ct$PopAbbrev, main="2026", cex.main=1.25, col=ERNA.ct$HexCode, cex.names=0.9)
 
 
 
@@ -725,7 +710,6 @@ plot(ERNA.meds$GrowthSp_MD, ERNA.meds$GrowthSpE_MD)
 
 
 
-## ***********************************************
 
 
 ## ERNA - EVALUATE RELATIONSHIPS B/W TRAITS AND SOURCE CLIMATE ------------------------------------------
@@ -809,12 +793,6 @@ abline(v=ERNA.biovar$bio11[20], col="red")
 
 
 
-## Calculate trait means
-#ERNA.mn <- ERNA %>% group_by(Source) %>% 
-#  dplyr::summarise(Height_MN=mean(Length_cm_20220915,na.rm=TRUE), Height_SE=calcSE(Length_cm_20220915),
-#                   GrowthRe_MN=mean(GrwthRate_Relative,na.rm=TRUE), GrowthRe_SE=calcSE(GrwthRate_Relative),
-#                   GrowthReE_MN=mean(GrwthRateE_Relative,na.rm=TRUE),GrowthReE_SE=calcSE(GrwthRateE_Relative))
-#ERNA.mn <- left_join(ERNA.mn, ERNA.biovar, by="Source")
 
 
 
@@ -897,7 +875,6 @@ legend("center", unique(ERNA23.mn$SdZnAbbrev[order(ERNA23.mn$SdZnOrder, decreasi
 
 
 
-## ** Exclude cols with original surv and len in 2022 ** 
 
 ## MAKE FILE WITH JUST COLUMNS/ PHENOTYPES OF INTEREST FOR ANALYSIS WITH GENOTYPE DATA --------------
 ERNA.clSel <- ERNA.cl %>% dplyr::select(c("Source","ID","SentForSequencing_20230803","Length_cm_20220608",
